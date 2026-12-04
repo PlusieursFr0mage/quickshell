@@ -32,6 +32,9 @@ PanelWindow {
         anchors.fill: parent
     }
 
-    Bar {}
+    Bar {
+	    screenName: root.screen.name
+    }
+
     Dock {}
 }
