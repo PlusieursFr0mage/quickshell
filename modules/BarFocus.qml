@@ -19,11 +19,12 @@ Item {
     Rectangle {
 
         anchors.verticalCenter: parent.verticalCenter
-        width: 30
+        width: 18
         height: Theme.topSize
         color: "transparent"
 
         IconImage {
+            id: icon
       		anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
             visible: root.iconSource !== ""

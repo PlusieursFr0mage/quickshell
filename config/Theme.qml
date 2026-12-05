@@ -5,12 +5,12 @@ import QtQuick
 Singleton {
 
     // Épaisseur de chaque bord (la barre et le dock en font partie)
-    readonly property int topSize: 36
+    readonly property int topSize: 40
     readonly property int leftSize: 56
     readonly property int rightSize: 8
     readonly property int bottomSize: 8
     readonly property int radius: 15
-    readonly property int backgroundSize: topSize - 8
+    readonly property int backgroundSize: topSize - 12
     readonly property int backgroundRadius: 5
     readonly property int backgroundGap: 20
 
@@ -24,10 +24,10 @@ Singleton {
     })
 
     // Couleurs (#AARRGGBB)
-    readonly property color tint: "#EE080808"
-    readonly property color textColor: "#ffffff"
+    readonly property color tint: "#0a0f14"
+    readonly property color textColor: "#98d1ce"
     readonly property color hover: "#20ffffff"
-    readonly property color background: "#161616"
+    readonly property color background: "#334e5165"
 
     // Texte et dock
     readonly property int fontSize: 14
@@ -44,10 +44,8 @@ Singleton {
     readonly property int barGraphHeight: 22
     readonly property int barStatsMarginLeft: 64     // distance au bord gauche de l'écran
 
-    readonly property color cpuColor: "#89b4fa"
-    readonly property color ramColor: "#fab387"
-    readonly property color gridColor: "#20ffffff"
-    readonly property color mutedColor: "#99cdd6f4"
+    readonly property color cpuColor: "#33859d"
+    readonly property color ramColor: "#98d1ce"
 
     // Média (barre)
     readonly property int barMediaMaxWidth: 200      // largeur max du texte
@@ -55,7 +53,8 @@ Singleton {
     readonly property color mediaColor: "#cba6f7"
 
     // Bureaux niri (barre)
-    readonly property color workspaceColor: "#a6e3a1"
+    readonly property color workspaceColor: "#33859d"
+    readonly property color mutedColor: "#98d1ce"
 
     // Batterie (barre)
     readonly property int barBatteryMarginRight: 16
@@ -76,4 +75,11 @@ Singleton {
     readonly property color networkGood: "#a6e3a1"
     readonly property color networkFair: "#fab387"
     readonly property color networkPoor: "#f38ba8"
+
+    // OBS (barre)
+    readonly property string obsWebSocketUrl: "ws://127.0.0.1:4455"
+    readonly property string obsIcon: "/home/asahi/.config/quickshell/obs.svg"   // chemin d'un logo perso (png/svg), sinon l'icône d'OBS du système
+    readonly property int obsIconSize: 18
+    property color obsRecording: "#f38ba8"
+    readonly property color menuColor: "#f0181820"
 }

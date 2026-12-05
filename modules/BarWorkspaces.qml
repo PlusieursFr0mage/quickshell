@@ -30,10 +30,10 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.active ? (root.active.name || root.active.idx) : ""
-                color: Theme.workspaceColor
+                color: Theme.textColor
                 font.family: Theme.fontFamily
                 font.pixelSize: 13
-                font.weight: Font.Medium
+                font.weight: Font.Large
             }
 
             Row {

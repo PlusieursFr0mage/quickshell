@@ -13,6 +13,7 @@ Item {
 
     BarWorkspaces {
         id: barworkspaces
+        anchors.leftMargin: 6
         screenName: root.screenName
         anchors.left: barstats.right
         anchors.verticalCenter: parent.verticalCenter
@@ -26,7 +27,9 @@ Item {
     }
 
     BarFocus {
-        anchors.left: barworkspaces.right
+        id: barfocus
+        anchors.leftMargin: 33
+        anchors.left: obs.right
         anchors.verticalCenter: parent.verticalCenter
     }
 
@@ -47,6 +50,13 @@ Item {
     BarMedia {
         anchors.right: network.left
         anchors.rightMargin: Theme.barMediaMarginRight
+        anchors.verticalCenter: parent.verticalCenter
+    }
+
+    BarObs {
+        id: obs
+        anchors.leftMargin: 6
+        anchors.left: barworkspaces.right
         anchors.verticalCenter: parent.verticalCenter
     }
 }
