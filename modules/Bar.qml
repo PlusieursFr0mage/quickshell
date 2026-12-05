@@ -5,6 +5,7 @@ import qs.services
 Item {
     id: root
     property string screenName: ""
+    property bool searchActive: false
 
     anchors.top: parent.top
     anchors.left: parent.left
@@ -28,8 +29,8 @@ Item {
 
     BarFocus {
         id: barfocus
-        anchors.leftMargin: 33
-        anchors.left: obs.right
+        anchors.leftMargin: 6
+        anchors.left: searchBar.right
         anchors.verticalCenter: parent.verticalCenter
     }
 
@@ -57,6 +58,15 @@ Item {
         id: obs
         anchors.leftMargin: 6
         anchors.left: barworkspaces.right
+        anchors.verticalCenter: parent.verticalCenter
+    }
+
+    BarSearch {
+        id: searchBar
+        screenName: root.screenName
+        active: root.searchActive
+        anchors.left: obs.right
+        anchors.leftMargin: 34
         anchors.verticalCenter: parent.verticalCenter
     }
 }

@@ -82,4 +82,21 @@ Singleton {
     readonly property int obsIconSize: 18
     property color obsRecording: "#f38ba8"
     readonly property color menuColor: "#f0181820"
+
+    // Lanceur : style des résultats
+    readonly property int launcherRowHeight: 48
+    readonly property int launcherRadius: 22
+    readonly property int launcherMaxResults: 7
+    readonly property color launcherTint: "#98d1ce"
+    readonly property color launcherSelection: "#d90a84ff"
+
+    // Recherche dans la barre
+    readonly property int barSearchOffset: 100        // distance entre le centre de l'écran et le champ
+    readonly property int barSearchWidth: 190
+    readonly property int barSearchHeight: 26
+    readonly property int searchResultsWidth: 440
+    readonly property string searchEngineName: "DuckDuckGo"
+    readonly property string searchUrl: "https://www.duckduckgo.com/search?q=%s"
+    readonly property string searchBrowserId: "helium"           // nom cherché parmi les applications installées
+    readonly property var searchBrowserFallback: ["helium"]      // commande si l'application n'est pas trouvée
 }

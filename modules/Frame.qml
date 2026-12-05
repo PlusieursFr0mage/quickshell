@@ -9,7 +9,7 @@ Scope {
     FrameWindow {
         screen: root.screen
     }
-       	
+
     Variants {
         model: ["top", "bottom", "left", "right"]
 
