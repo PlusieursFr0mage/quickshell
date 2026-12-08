@@ -24,7 +24,7 @@ Singleton {
     })
 
     // Couleurs (#AARRGGBB)
-    readonly property color tint: "#0a0f14"
+    readonly property color tint: "#aa0a0f14"
     readonly property color textColor: "#98d1ce"
     readonly property color hover: "#20ffffff"
     readonly property color background: "#334e5165"
