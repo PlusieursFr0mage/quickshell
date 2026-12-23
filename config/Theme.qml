@@ -24,7 +24,7 @@ Singleton {
     })
 
     // Couleurs (#AARRGGBB)
-    readonly property color tint: "#aa0a0f14"
+    readonly property color tint: "#0a0f14"
     readonly property color textColor: "#98d1ce"
     readonly property color hover: "#20ffffff"
     readonly property color background: "#334e5165"
@@ -99,4 +99,7 @@ Singleton {
     readonly property string searchUrl: "https://www.duckduckgo.com/search?q=%s"
     readonly property string searchBrowserId: "helium"           // nom cherché parmi les applications installées
     readonly property var searchBrowserFallback: ["helium"]      // commande si l'application n'est pas trouvée
+
+    // AppImages détectées par le lanceur
+    readonly property string appImageDir: "/home/asahi/Apps"    // dossier relatif à ton dossier personnel
 }

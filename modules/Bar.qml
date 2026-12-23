@@ -48,12 +48,6 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
     }
 
-    BarMedia {
-        anchors.right: network.left
-        anchors.rightMargin: Theme.barMediaMarginRight
-        anchors.verticalCenter: parent.verticalCenter
-    }
-
     BarObs {
         id: obs
         anchors.leftMargin: 6

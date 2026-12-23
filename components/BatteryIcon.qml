@@ -1,44 +1,66 @@
 import QtQuick
 import QtQuick.Shapes
+import qs.config
 
-// Icône de batterie classique : contour, remplissage proportionnel, éclair en charge
+// Batterie pleine façon Apple : corps et borne d'un seul tracé, jauge de même rayon
 Item {
     id: root
     property real level: 0           // 0 à 1
+    property int percent: 0
     property bool charging: false
     property color color: "white"
+    property color textOnFill: "#1e1e2e"   // chiffres sombres sur la jauge
 
-    implicitWidth: 26
-    implicitHeight: 12
+    // Géométrie : valeurs entières pour des bords nets et réguliers
+    readonly property int bodyWidth: 24
+    readonly property int bodyHeight: 12
+    readonly property int cornerRadius: 3
+    readonly property int terminalRadius: 2
 
-    // Corps
-    Rectangle {
-        id: body
-        width: 23
-        height: parent.height
-        radius: 3
-        color: "transparent"
-        border.width: 1.5
-        border.color: root.color
+    readonly property int fillWidth: level <= 0 ? 0
+        : Math.max(cornerRadius * 2, Math.round(bodyWidth * Math.min(1, level)))
+    readonly property color trackColor: Qt.rgba(color.r, color.g, color.b, 0.3)
+    readonly property int labelX: Math.round((bodyWidth - probe.width) / 2)
+    readonly property int labelY: Math.round((bodyHeight - probe.height) / 2)
+
+    // Contour : coins arrondis et borne en demi-cercle
+    readonly property string outline:
+        `M${cornerRadius},0 H${bodyWidth - cornerRadius} `
+        + `A${cornerRadius},${cornerRadius} 0 0 1 ${bodyWidth},${cornerRadius} `
+        + `V${bodyHeight / 2 - terminalRadius} `
+        + `A${terminalRadius},${terminalRadius} 0 0 1 ${bodyWidth},${bodyHeight / 2 + terminalRadius} `
+        + `V${bodyHeight - cornerRadius} `
+        + `A${cornerRadius},${cornerRadius} 0 0 1 ${bodyWidth - cornerRadius},${bodyHeight} `
+        + `H${cornerRadius} `
+        + `A${cornerRadius},${cornerRadius} 0 0 1 0,${bodyHeight - cornerRadius} `
+        + `V${cornerRadius} `
+        + `A${cornerRadius},${cornerRadius} 0 0 1 ${cornerRadius},0 Z`
+
+    implicitWidth: bodyWidth + terminalRadius
+    implicitHeight: bodyHeight
+
+    // Corps + borne : fond translucide uniforme
+    Shape {
+        anchors.fill: parent
+        preferredRendererType: Shape.CurveRenderer
+
+        ShapePath {
+            fillColor: root.trackColor
+            strokeColor: "transparent"
+
+            PathSvg {
+                path: root.outline
+            }
+        }
     }
 
-    // Borne
+    // Jauge pleine : même rayon que le corps
     Rectangle {
-        x: body.width + 1
-        anchors.verticalCenter: body.verticalCenter
-        width: 2
-        height: 5
-        radius: 1
-        color: root.color
-    }
-
-    // Remplissage
-    Rectangle {
-        x: 3
-        y: 3
-        width: Math.max(0, (body.width - 6) * Math.min(1, Math.max(0, root.level)))
-        height: body.height - 6
-        radius: 1
+        id: fill
+        width: root.fillWidth
+        height: root.bodyHeight
+        radius: root.cornerRadius
+        antialiasing: true
         color: root.color
 
         Behavior on width {
@@ -49,23 +71,42 @@ Item {
         }
     }
 
-    // Éclair
-    Shape {
-        visible: root.charging
-        x: (body.width - width) / 2
-        y: (body.height - height) / 2
-        width: 8
-        height: 9
-        preferredRendererType: Shape.CurveRenderer
+    // Sert uniquement à mesurer la taille du pourcentage
+    BatteryLabel {
+        id: probe
+        visible: false
+        charging: root.charging
+        percent: root.percent
+    }
 
-        ShapePath {
-            fillColor: "white"
-            strokeColor: "#99000000"
-            strokeWidth: 0.8
+    // Pourcentage sombre sur la jauge
+    Item {
+        width: fill.width
+        height: root.bodyHeight
+        clip: true
 
-            PathSvg {
-                path: "M5,0 L1,5 L3.5,5 L2.5,9 L7,3.8 L4.5,3.8 Z"
-            }
+        BatteryLabel {
+            x: root.labelX
+            y: root.labelY
+            tint: root.textOnFill
+            charging: root.charging
+            percent: root.percent
+        }
+    }
+
+    // Pourcentage clair sur la partie vide
+    Item {
+        x: fill.width
+        width: root.bodyWidth - fill.width
+        height: root.bodyHeight
+        clip: true
+
+        BatteryLabel {
+            x: root.labelX - fill.width
+            y: root.labelY
+            tint: "white"
+            charging: root.charging
+            percent: root.percent
         }
     }
 }

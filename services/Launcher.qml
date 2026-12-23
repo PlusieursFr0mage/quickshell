@@ -12,6 +12,10 @@ Singleton {
     property string query: ""
     property int selected: 0
 
+    // AppImages trouvées dans Theme.appImageDir
+    property var appImages: []
+    property var scanBuffer: []
+
     readonly property string trimmed: query.trim()
     readonly property var results: search(query)
 
@@ -31,6 +35,35 @@ Singleton {
         if (output !== "")
             return output
         return Quickshell.screens.length > 0 ? Quickshell.screens[0].name : ""
+    }
+
+    // Transforme un chemin d'AppImage en entrée comparable à une entrée .desktop
+    function makeEntry(path) {
+        const file = path.split("/").pop().replace(/\.AppImage$/i, "")
+        const name = file
+            .replace(/[-_ ](v?\d|aarch64|arm64|x86|amd64|linux).*$/i, "")
+            .replace(/[-_]+/g, " ")
+            .trim()
+
+        return {
+            name: name,
+            genericName: "",
+            comment: "AppImage",
+            keywords: ["appimage"],
+            noDisplay: false,
+            icon: name.toLowerCase().replace(/ /g, "-"),
+            isAppImage: true,
+            execute: () => Quickshell.execDetached([
+                "sh", "-c", "chmod +x \"$1\" 2>/dev/null; exec \"$1\"", "sh", path
+            ])
+        }
+    }
+
+    function scanAppImages() {
+        if (scanner.running)
+            return
+        scanBuffer = []
+        scanner.running = true
     }
 
     function subsequence(text, q) {
@@ -67,8 +100,14 @@ Singleton {
         const q = text.trim().toLowerCase()
         if (q === "")
             return []
-        return DesktopEntries.applications.values
-            .filter(e => !e.noDisplay)
+
+        const apps = DesktopEntries.applications.values.filter(e => !e.noDisplay)
+
+        // Une AppImage qui a déjà une entrée de menu du même nom n'est pas listée deux fois
+        const known = new Set(apps.map(e => e.name.toLowerCase()))
+        const images = appImages.filter(a => !known.has(a.name.toLowerCase()))
+
+        return apps.concat(images)
             .map(e => ({ entry: e, score: score(e, q) }))
             .filter(r => r.score > 0)
             .sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name))
@@ -78,6 +117,7 @@ Singleton {
 
     // Place le clavier dans le champ de recherche de la barre
     function focusSearch(output) {
+        scanAppImages()
         query = ""
         selected = 0
         activeOutput = output && output !== "" ? output : defaultOutput()
@@ -125,6 +165,26 @@ Singleton {
             launch(results[selected])
         else if (trimmed !== "")
             searchWeb(trimmed)
+    }
+
+    // Liste les fichiers .AppImage du dossier (un chemin par ligne)
+    Process {
+        id: scanner
+        running: true
+        command: [
+            "sh", "-c",
+            "find \"$HOME/$1\" -maxdepth 2 -type f -iname '*.AppImage' 2>/dev/null | sort",
+            "sh", Theme.appImageDir
+        ]
+
+        stdout: SplitParser {
+            onRead: line => root.scanBuffer.push(root.makeEntry(line))
+        }
+
+        onExited: {
+            root.appImages = root.scanBuffer
+            root.scanBuffer = []
+        }
     }
 
     // Commandes : qs ipc call launcher toggle | focus | hide

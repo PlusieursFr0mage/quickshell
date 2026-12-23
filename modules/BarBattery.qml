@@ -4,23 +4,23 @@ import qs.config
 import qs.services
 
 // Batterie pour la barre : icône à gauche, pourcentage à droite
-Row {
-    visible: Battery.available
-    spacing: 6
+Rectangle {
 
+    anchors.verticalCenter: parent.verticalCenter
+    width: icon.implicitWidth + Theme.backgroundGap
+    height: Theme.backgroundSize
+    color: Theme.background
+    radius: Theme.backgroundRadius
+
+    // Batterie pour la barre : icône avec le pourcentage à l'intérieur
     BatteryIcon {
+        id: icon
         anchors.verticalCenter: parent.verticalCenter
+        anchors.horizontalCenter: parent.horizontalCenter
+        visible: Battery.available
         level: Battery.level
+        percent: Battery.percent
         charging: Battery.charging
         color: Battery.accent
-    }
-
-    Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: Battery.percent + "%"
-        color: Battery.accent
-        font.family: Theme.fontFamily
-        font.pixelSize: 12
-        font.weight: Font.Medium
     }
 }
