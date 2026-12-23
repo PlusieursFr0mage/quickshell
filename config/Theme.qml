@@ -2,20 +2,37 @@ pragma Singleton
 import Quickshell
 import QtQuick
 
+// Thème Ryoku : noir, ivoire, vermillon et or ; Inter, JetBrains Mono et kanji.
+// Tout est opaque. Les noms de propriétés sont ceux de ta configuration.
 Singleton {
 
-    // Épaisseur de chaque bord (la barre et le dock en font partie)
-    readonly property int topSize: 40
-    readonly property int leftSize: 56
+    // ── Palette Ryoku ───────────────────────────────────────
+    readonly property color ink: "#000000"           // fond
+    readonly property color ivory: "#e8e0cf"         // texte principal
+    readonly property color ash: "#aeab94"           // texte secondaire
+    readonly property color vermilion: "#e2342a"     // actif, sélection, enregistrement
+    readonly property color gold: "#d9a441"          // second accent
+    readonly property color line: "#262420"          // traits : ivoire à 14 % sur noir
+    readonly property color lacquer: "#0b0908"       // cartouches et menus
+    readonly property color hover: "#1a1917"         // survol : ivoire à 10 % sur noir
+    readonly property color accentText: "#ffffff"    // texte sur fond vermillon
+
+    // ── Polices ─────────────────────────────────────────────
+    readonly property string fontFamily: "Inter"
+    readonly property string monoFont: "JetBrains Mono"
+    readonly property string kanjiFont: "Noto Sans CJK JP"
+    readonly property int fontSize: 13
+    readonly property int smallFontSize: 11
+
+    // ── Cadre ───────────────────────────────────────────────
+    readonly property int topSize: 44
+    readonly property int leftSize: 60
     readonly property int rightSize: 8
     readonly property int bottomSize: 8
-    readonly property int radius: 15
-    readonly property int backgroundSize: topSize - 12
-    readonly property int backgroundRadius: 5
-    readonly property int backgroundGap: 20
+    readonly property int radius: 18
+    readonly property color tint: ink                // remplissage du cadre
+    readonly property color frameEdge: line          // filet le long du bord intérieur
 
-
-    // Accès par nom de bord : Theme.edges["top"]
     readonly property var edges: ({
         top: topSize,
         bottom: bottomSize,
@@ -23,83 +40,93 @@ Singleton {
         right: rightSize
     })
 
-    // Couleurs (#AARRGGBB)
-    readonly property color tint: "#0a0f14"
-    readonly property color textColor: "#98d1ce"
-    readonly property color hover: "#20ffffff"
-    readonly property color background: "#334e5165"
+    // ── Cartouches de la barre ──────────────────────────────
+    readonly property int backgroundSize: 30
+    readonly property int backgroundRadius: 9
+    readonly property int backgroundGap: 20
+    readonly property color background: lacquer
+    readonly property color glassBorder: line
+    readonly property color glassTint: tint
+    readonly property color textColor: ivory
+    readonly property color mutedColor: ash
 
-    // Texte et dock
-    readonly property int fontSize: 14
-    readonly property int dockItemSize: 32
-    readonly property int dockSpacing: 10
-    readonly property int dockPadding: 12
+    readonly property int sealSize: 25               // sceau 力
 
-    // Moniteur système (barre)
+    // Disposition : chaque élément se place à côté du précédent
+    readonly property int barSpacing: 10             // espace entre deux éléments voisins
+    readonly property int barStartMargin: 4          // entre le sceau et le premier élément
+    readonly property int barEndMargin: 16           // entre le dernier élément et le bord droit
+    readonly property int kanjiTagSize: 13           // petits kanji d'étiquette
+
+    // ── Espaces de travail ──────────────────────────────────
+    readonly property int barWorkspaceCount: 8
+    readonly property var workspaceGlyphs: ["一", "二", "三", "四", "五", "六", "七", "八"]
+    readonly property int workspaceSize: 24
+    readonly property int workspaceRadius: 6
+    readonly property color workspaceColor: vermilion
+
+    // ── Moniteur système ────────────────────────────────────
     readonly property int statsDuration: 10          // secondes affichées
     readonly property int statsInterval: 500         // ms entre deux mesures
     readonly property int statsSamples: Math.round(statsDuration * 1000 / statsInterval) + 1
-
     readonly property int barGraphWidth: 96
-    readonly property int barGraphHeight: 22
-    readonly property int barStatsMarginLeft: 64     // distance au bord gauche de l'écran
+    readonly property int barGraphHeight: 20
+    readonly property color cpuColor: vermilion
+    readonly property color ramColor: gold
+    readonly property color gridColor: line
 
-    readonly property color cpuColor: "#33859d"
-    readonly property color ramColor: "#98d1ce"
+    // ── Média ───────────────────────────────────────────────
+    readonly property int barMediaMaxWidth: 200
+    readonly property color mediaColor: vermilion
 
-    // Média (barre)
-    readonly property int barMediaMaxWidth: 200      // largeur max du texte
-    readonly property int barMediaMarginLeft: 350  // distance au bord droit de l'écran
-    readonly property color mediaColor: "#cba6f7"
+    // ── Application au premier plan ─────────────────────────
+    readonly property int barFocusMaxWidth: 160
 
-    // Bureaux niri (barre)
-    readonly property color workspaceColor: "#33859d"
-    readonly property color mutedColor: "#98d1ce"
+    // ── Batterie ────────────────────────────────────────────
+    readonly property int batteryLowLevel: 20
+    readonly property int batteryCriticalLevel: 10
+    readonly property color batteryCharging: gold
+    readonly property color batteryLow: gold
+    readonly property color batteryCritical: vermilion
 
-    // Batterie (barre)
-    readonly property int barBatteryMarginRight: 16
-    readonly property int batteryLowLevel: 20          // % : orange en dessous
-    readonly property int batteryCriticalLevel: 10     // % : rouge en dessous
-    readonly property color batteryCharging: "#a6e3a1"
-    readonly property color batteryLow: "#fab387"
-    readonly property color batteryCritical: "#f38ba8"
-    readonly property int barWorkspaceCount: 8       // nombre de points affichés
+    // ── Réseau ──────────────────────────────────────────────
+    readonly property int barNetworkMaxWidth: 160
+    readonly property color networkGood: ivory
+    readonly property color networkFair: gold
+    readonly property color networkPoor: vermilion
 
-    // Application au premier plan (barre)
-    readonly property int barFocusMarginLeft: 350    // distance au bord gauche de l'écran
-    readonly property int barFocusMaxWidth: 100     // largeur max du texte
-
-    // Réseau (barre)
-    readonly property int barNetworkGap: 20          // distance à la batterie
-    readonly property int barNetworkMaxWidth: 160    // largeur max du texte
-    readonly property color networkGood: "#a6e3a1"
-    readonly property color networkFair: "#fab387"
-    readonly property color networkPoor: "#f38ba8"
-
-    // OBS (barre)
+    // ── OBS ─────────────────────────────────────────────────
     readonly property string obsWebSocketUrl: "ws://127.0.0.1:4455"
-    readonly property string obsIcon: "/home/asahi/.config/quickshell/obs.svg"   // chemin d'un logo perso (png/svg), sinon l'icône d'OBS du système
-    readonly property int obsIconSize: 18
-    property color obsRecording: "#f38ba8"
-    readonly property color menuColor: "#f0181820"
+    readonly property string obsIcon: "/home/asahi/.config/quickshell/obs.svg"   // vide = icône du système
+    readonly property int obsIconSize: 17
+    readonly property color obsRecording: vermilion
+    readonly property color menuColor: lacquer
 
-    // Lanceur : style des résultats
-    readonly property int launcherRowHeight: 48
-    readonly property int launcherRadius: 22
-    readonly property int launcherMaxResults: 7
-    readonly property color launcherTint: "#98d1ce"
-    readonly property color launcherSelection: "#d90a84ff"
-
-    // Recherche dans la barre
-    readonly property int barSearchOffset: 100        // distance entre le centre de l'écran et le champ
+    // ── Recherche ───────────────────────────────────────────
     readonly property int barSearchWidth: 190
-    readonly property int barSearchHeight: 26
-    readonly property int searchResultsWidth: 440
-    readonly property string searchEngineName: "DuckDuckGo"
-    readonly property string searchUrl: "https://www.duckduckgo.com/search?q=%s"
-    readonly property string searchBrowserId: "helium"           // nom cherché parmi les applications installées
-    readonly property var searchBrowserFallback: ["helium"]      // commande si l'application n'est pas trouvée
+    readonly property int barSearchHeight: 30
+    readonly property int searchResultsWidth: 320
+    readonly property int launcherRowHeight: 36
+    readonly property int launcherMaxResults: 7
+    readonly property color launcherTint: lacquer
+    readonly property color launcherSelection: vermilion
+    readonly property int menuRadius: 12
+    readonly property int menuItemRadius: 7
 
-    // AppImages détectées par le lanceur
-    readonly property string appImageDir: "/home/asahi/Apps"    // dossier relatif à ton dossier personnel
+    readonly property string searchEngineName: "DuckDuckGo"
+    readonly property string searchUrl: "https://duckduckgo.com/?q=%s"
+    readonly property string searchBrowserId: "helium"            // nom cherché parmi les applications
+    readonly property var searchBrowserFallback: ["helium"]       // commande si l'application est introuvable
+    readonly property string appImageDir: "/home/asahi/Apps"      // chemin complet du dossier
+
+    // ── Dock ────────────────────────────────────────────────
+    readonly property int dockItemSize: 40
+    readonly property int dockItemRadius: 11
+    readonly property int dockSpacing: 10
+    readonly property int dockPadding: 12
+    readonly property int dockAnimationDuration: 320  // ms
+    readonly property real dockBounce: 1           // force du rebond (1 = léger, 3 = très élastique)
+
+    // ── Widgets de bureau ───────────────────────────────────
+    readonly property int widgetRadius: 24
 }

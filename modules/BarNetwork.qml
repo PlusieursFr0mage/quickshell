@@ -3,58 +3,32 @@ import qs.components
 import qs.config
 import qs.services
 
-// Réseau actuel : icône, nom, type (LAN / Wi-Fi) et qualité
-Item {
+// Réseau, style Ryoku : « Wi-Fi » ou « LAN » suivi des barres de qualité ; nom et pourcentage au survol
+Row {
     id: root
+    spacing: 6
 
-    readonly property string detail: [
-        NetworkState.typeLabel,
-        NetworkState.qualityLabel,
-        NetworkState.kind === "wifi" ? NetworkState.percent + " %" : ""
-    ].filter(s => s !== "").join(" · ")
+    readonly property string label: NetworkState.kind === "wifi"
+        ? (hover.hovered ? NetworkState.name + " · " + NetworkState.percent + " %" : "Wi-Fi")
+        : NetworkState.kind === "wired" ? "LAN"
+        : "Hors ligne"
 
-    readonly property real textWidth: Math.min(
-        Math.max(nameText.implicitWidth, detailText.implicitWidth),
-        Theme.barNetworkMaxWidth
-    )
+    Text {
+        anchors.verticalCenter: parent.verticalCenter
+        text: root.label
+        color: Theme.mutedColor
+        font.family: Theme.monoFont
+        font.pixelSize: Theme.smallFontSize
+    }
 
-    implicitWidth: row.implicitWidth
-    implicitHeight: row.implicitHeight
+    NetworkIcon {
+        anchors.verticalCenter: parent.verticalCenter
+        kind: NetworkState.kind
+        level: NetworkState.quality
+        color: NetworkState.accent
+    }
 
-    Row {
-        id: row
-        spacing: 8
-
-        NetworkIcon {
-            anchors.verticalCenter: parent.verticalCenter
-            kind: NetworkState.kind
-            level: NetworkState.quality
-            color: NetworkState.accent
-        }
-
-        Column {
-            anchors.verticalCenter: parent.verticalCenter
-
-            Text {
-                id: nameText
-                width: root.textWidth
-                elide: Text.ElideRight
-                text: NetworkState.name
-                color: Theme.textColor
-                font.family: Theme.fontFamily
-                font.pixelSize: 12
-                font.weight: Font.Medium
-            }
-            Text {
-                id: detailText
-                width: root.textWidth
-                elide: Text.ElideRight
-                visible: root.detail !== ""
-                text: root.detail
-                color: Theme.mutedColor
-                font.family: Theme.fontFamily
-                font.pixelSize: 10
-            }
-        }
+    HoverHandler {
+        id: hover
     }
 }

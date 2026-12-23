@@ -3,12 +3,14 @@ import qs.components
 import qs.config
 import qs.services
 
-// Liste de résultats, affichée sous le champ de recherche de la barre
+// Sous le champ de recherche : uniquement la recherche web, quand aucune application ne correspond
+// (Entrée lance toujours la meilleure application trouvée, sans l'afficher)
 Rectangle {
     id: root
     width: Theme.searchResultsWidth
     height: list.implicitHeight
-    radius: Theme.launcherRadius
+    visible: Launcher.webFallback
+    radius: Theme.menuRadius
     color: Theme.launcherTint
     border.width: 1
     border.color: Theme.glassBorder
@@ -16,5 +18,17 @@ Rectangle {
     // Absorbe les clics sur le panneau
     MouseArea {
         anchors.fill: parent
+    }
+
+    Column {
+        id: list
+        width: parent.width
+        padding: 6
+
+        WebResultRow {
+            width: list.width - 12
+            query: Launcher.trimmed
+            onActivated: Launcher.submit()
+        }
     }
 }

@@ -4,33 +4,28 @@ import QtQuick
 import qs.config
 import qs.services
 
+// Application au premier plan : son icône seule
 Item {
     id: root
 
     readonly property var window: Niri.focusedWindow
     readonly property string appId: window ? (window.app_id || "") : ""
 
-    // Entrée .desktop correspondante (donne un joli nom et une icône)
+    // Entrée .desktop correspondante (donne l'icône)
     readonly property var entry: appId !== "" ? (DesktopEntries.heuristicLookup(appId) || null) : null
-    readonly property string iconSource: Quickshell.iconPath(
-        entry ? entry.icon : appId.toLowerCase(), true)
+    readonly property string iconSource: {
+        if (appId === "")
+            return ""
+        const icon = entry ? (entry.icon || "") : appId.toLowerCase()
+        return icon.startsWith("/") ? "file://" + icon : Quickshell.iconPath(icon, true)
+    }
 
+    implicitWidth: 18
+    implicitHeight: 18
 
-    Rectangle {
-
-        anchors.verticalCenter: parent.verticalCenter
-        width: 18
-        height: Theme.topSize
-        color: "transparent"
-
-        IconImage {
-            id: icon
-      		anchors.horizontalCenter: parent.horizontalCenter
-            anchors.verticalCenter: parent.verticalCenter
-            visible: root.iconSource !== ""
-      		width: 18
-      		height: 18
-      		source: root.iconSource
-    	}
+    IconImage {
+        anchors.fill: parent
+        visible: root.iconSource !== ""
+        source: root.iconSource
     }
 }

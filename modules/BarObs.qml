@@ -4,7 +4,7 @@ import qs.components
 import qs.config
 import qs.services
 
-// Widget OBS de la barre : logo + menu démarrer/arrêter juste en dessous
+// OBS : cartouche carré, logo grisé au repos, filet vermillon pendant l'enregistrement ; menu dessous au clic
 Item {
     id: root
 
@@ -15,129 +15,138 @@ Item {
         : Obs.recording ? (Obs.paused ? "Enregistrement en pause" : "Enregistrement en cours")
         : "OBS prêt"
 
-    implicitWidth: logo.implicitWidth
-    implicitHeight: logo.implicitHeight
+    implicitWidth: Theme.backgroundSize
+    implicitHeight: Theme.backgroundSize
 
-    Rectangle {
+    Cartouche {
+        anchors.fill: parent
+        padding: 0
+        lit: Obs.recording || root.menuOpen
+        color: widgetHover.hovered ? Theme.hover : Theme.background
+    }
 
-        id: obs
-        anchors.verticalCenter: parent.verticalCenter
-        width: Theme.backgroundSize
-        height: Theme.backgroundSize
-        color: Theme.background
-        radius: Theme.backgroundRadius
+    ObsLogo {
+        anchors.centerIn: parent
+        recording: Obs.recording
+    }
 
-        ObsLogo {
-            id: logo
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.horizontalCenter: parent.horizontalCenter
-            recording: Obs.recording
-        }
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.menuOpen = !root.menuOpen
+    }
 
-        MouseArea {
+    HoverHandler {
+        id: widgetHover
+    }
+
+    // Referme le menu un instant après que le pointeur l'a quitté
+    Timer {
+        interval: 800
+        running: root.menuOpen && !root.hovered
+        onTriggered: root.menuOpen = false
+    }
+
+    PopupWindow {
+        anchor.item: root
+        anchor.edges: Edges.Bottom
+        anchor.gravity: Edges.Bottom
+        visible: root.menuOpen
+        color: "transparent"
+        implicitWidth: 240
+        implicitHeight: panel.height + 8
+
+        Item {
             anchors.fill: parent
-            anchors.margins: 0
-            cursorShape: Qt.PointingHandCursor
-            onClicked: root.menuOpen = !root.menuOpen
-        }
 
-        HoverHandler {
-            id: widgetHover
-        }
+            HoverHandler {
+                id: menuHover
+            }
 
-        // Referme le menu un instant après que le pointeur l'a quitté
-        Timer {
-            interval: 800
-            running: root.menuOpen && !root.hovered
-            onTriggered: root.menuOpen = false
-        }
+            Rectangle {
+                id: panel
+                anchors.top: parent.top
+                anchors.topMargin: 8
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: content.implicitHeight
+                radius: Theme.menuRadius
+                color: Theme.menuColor
+                border.width: 1
+                border.color: Theme.glassBorder
 
-        PopupWindow {
-            anchor.item: root
-            anchor.edges: Edges.Bottom
-            anchor.gravity: Edges.Bottom
-            visible: root.menuOpen
-            color: "transparent"
-            implicitWidth: 240
-            implicitHeight: panel.height + 6
+                Column {
+                    id: content
+                    width: parent.width
+                    padding: 6
+                    spacing: 2
 
-            Item {
-                anchors.fill: parent
-
-                HoverHandler {
-                    id: menuHover
-                }
-
-                Rectangle {
-                    id: panel
-                    anchors.top: parent.top
-                    anchors.topMargin: 6
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    height: content.implicitHeight + 28
-                    radius: 16
-                    color: Theme.menuColor
-                    border.width: 1
-                    border.color: Theme.glassBorder
-
-                    Column {
-                        id: content
-                        anchors.fill: parent
-                        anchors.margins: 14
+                    // En-tête : kanji 録 (enregistrer) et état
+                    Row {
+                        leftPadding: 10
+                        topPadding: 8
+                        bottomPadding: 6
                         spacing: 10
 
-                        Row {
-                            spacing: 8
+                        KanjiTag {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "録"
+                            font.pixelSize: 20
+                            font.weight: Font.Black
+                            color: Obs.recording ? Theme.vermilion : Theme.mutedColor
+                        }
 
-                            Rectangle {
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: 8
-                                height: 8
-                                radius: 4
-                                color: Obs.recording ? Theme.obsRecording
-                                    : Obs.connected ? Theme.networkGood
-                                    : Theme.mutedColor
-                            }
+                        Column {
+                            anchors.verticalCenter: parent.verticalCenter
+
                             Text {
                                 text: root.status
                                 color: Theme.textColor
                                 font.family: Theme.fontFamily
-                                font.pixelSize: 13
+                                font.pixelSize: Theme.fontSize
                                 font.weight: Font.Medium
                             }
-                        }
-
-                        Text {
-                            visible: Obs.recording
-                            text: Obs.timecode
-                            color: Theme.textColor
-                            font.family: Theme.fontFamily
-                            font.pixelSize: 26
-                            font.weight: Font.Light
-                        }
-
-                        MenuButton {
-                            width: parent.width
-                            enabled: Obs.connected
-                            text: Obs.recording ? "Arrêter l'enregistrement" : "Démarrer l'enregistrement"
-                            accent: Obs.recording ? Theme.obsRecording : Theme.networkGood
-                            onClicked: {
-                                Obs.toggleRecording()
-                                root.menuOpen = false
+                            Text {
+                                visible: Obs.recording
+                                text: Obs.timecode
+                                color: Theme.vermilion
+                                font.family: Theme.monoFont
+                                font.pixelSize: Theme.fontSize
+                                font.weight: Font.Bold
                             }
                         }
+                    }
 
-                        Text {
-                            visible: !Obs.connected
-                            width: parent.width
-                            wrapMode: Text.WordWrap
-                            text: Obs.authRequired
-                                ? "Désactive l'authentification dans Outils → Paramètres du serveur WebSocket d'OBS."
-                                : "Lance OBS et active le serveur WebSocket (Outils → Paramètres du serveur WebSocket)."
-                            color: Theme.mutedColor
-                            font.family: Theme.fontFamily
-                            font.pixelSize: 10
+                    Rectangle {
+                        x: 6
+                        width: content.width - 24
+                        height: 1
+                        color: Theme.glassBorder
+                    }
+
+                    MenuButton {
+                        width: content.width - 12
+                        enabled: Obs.connected
+                        text: Obs.recording ? "Arrêter l’enregistrement" : "Démarrer l’enregistrement"
+                        onClicked: {
+                            Obs.toggleRecording()
+                            root.menuOpen = false
                         }
+                    }
+
+                    Text {
+                        visible: !Obs.connected
+                        width: content.width - 12
+                        leftPadding: 10
+                        rightPadding: 10
+                        bottomPadding: 6
+                        wrapMode: Text.WordWrap
+                        text: Obs.authRequired
+                            ? "Désactive l’authentification dans Outils → Paramètres du serveur WebSocket d’OBS."
+                            : "Lance OBS et active le serveur WebSocket (Outils → Paramètres du serveur WebSocket)."
+                        color: Theme.mutedColor
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.smallFontSize
                     }
                 }
             }

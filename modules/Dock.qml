@@ -1,13 +1,19 @@
 import QtQuick
 import qs.config
+import qs.services
 
+// Dock : glisse avec le bord gauche du cadre (même rebond), s'efface une fois masqué
 Item {
-    anchors.left: parent.left
     anchors.top: parent.top
     anchors.topMargin: Theme.topSize
     anchors.bottom: parent.bottom
     anchors.bottomMargin: Theme.bottomSize
     width: Theme.leftSize
+
+    // Suit la largeur animée du bord gauche : 0 affiché, hors écran masqué
+    x: DockState.width - Theme.leftSize
+    opacity: Math.max(0, Math.min(1, DockState.progress * 1.4))
+    visible: opacity > 0
 
     Column {
         anchors.horizontalCenter: parent.horizontalCenter

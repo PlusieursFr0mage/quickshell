@@ -1,7 +1,7 @@
 import QtQuick
 import qs.config
 
-// Sceau 力, au-dessus du dock
+// Sceau 力 de Ryoku, au-dessus du dock
 Item {
     width: Theme.leftSize
     height: Theme.topSize
@@ -9,7 +9,7 @@ Item {
     Text {
         anchors.centerIn: parent
         text: "力"
-        color: Theme.vermilion
+        color: Theme.workspaceColor
         font.family: Theme.kanjiFont
         font.pixelSize: Theme.sealSize
         font.weight: Font.Black

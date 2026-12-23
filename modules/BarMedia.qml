@@ -3,55 +3,54 @@ import qs.components
 import qs.config
 import qs.services
 
-// Mini lecteur pour la barre : titre en cours, « artiste · source », clic = lecture/pause
+// Média, style Ryoku : « ♪ titre · artiste » en JetBrains Mono ; clic = lecture/pause
 Item {
     id: root
-    visible: Media.active !== null
-    implicitWidth: row.implicitWidth
-    implicitHeight: row.implicitHeight
+    readonly property bool hasMedia: Media.active !== null
+    readonly property string label: !hasMedia ? "Aucun média"
+        : [Media.title !== "" ? Media.title : Media.source, Media.artist]
+            .filter(s => s !== "").join(" · ")
 
-    readonly property real textWidth: Math.min(
-        Math.max(titleText.implicitWidth, subText.implicitWidth),
-        Theme.barMediaMaxWidth
-    )
+    implicitWidth: row.implicitWidth
+    implicitHeight: Theme.topSize
 
     Row {
         id: row
-        spacing: 8
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 6
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: !root.hasMedia
+            text: "♪"
+            color: Theme.mutedColor
+            font.family: Theme.monoFont
+            font.pixelSize: Theme.smallFontSize
+        }
 
         PlayPauseIcon {
             anchors.verticalCenter: parent.verticalCenter
+            visible: root.hasMedia
+            width: 9
+            height: 9
             playing: Media.playing
-            color: Theme.mediaColor
+            color: Media.playing ? Theme.mediaColor : Theme.mutedColor
         }
 
-        Column {
+        Text {
             anchors.verticalCenter: parent.verticalCenter
-
-            Text {
-                id: titleText
-                width: root.textWidth
-                elide: Text.ElideRight
-                text: Media.title !== "" ? Media.title : Media.source
-                color: Theme.textColor
-                font.family: Theme.fontFamily
-                font.pixelSize: 12
-                font.weight: Font.Medium
-            }
-            Text {
-                id: subText
-                width: root.textWidth
-                elide: Text.ElideRight
-                text: [Media.artist, Media.source].filter(s => s !== "").join(" · ")
-                color: Theme.mutedColor
-                font.family: Theme.fontFamily
-                font.pixelSize: 10
-            }
+            width: Math.min(implicitWidth, Theme.barMediaMaxWidth)
+            elide: Text.ElideRight
+            text: root.label
+            color: Media.playing ? Theme.textColor : Theme.mutedColor
+            font.family: Theme.monoFont
+            font.pixelSize: Theme.smallFontSize
         }
     }
 
     MouseArea {
         anchors.fill: parent
+        enabled: root.hasMedia
         cursorShape: Qt.PointingHandCursor
         onClicked: Media.togglePlaying()
     }

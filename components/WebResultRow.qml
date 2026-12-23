@@ -1,7 +1,7 @@
 import QtQuick
 import qs.config
 
-// Ligne « Rechercher sur le web » : proposée quand aucune application ne correspond
+// Ligne « Chercher sur le web », style Ryoku : fond vermillon, kanji 網 (le glyphe du navigateur)
 Rectangle {
     id: root
     required property string query
@@ -9,49 +9,42 @@ Rectangle {
     signal activated()
 
     height: Theme.launcherRowHeight
-    radius: 12
+    radius: Theme.menuItemRadius
     color: Theme.launcherSelection
 
-    Rectangle {
-        id: badge
+    Text {
+        id: glyph
         anchors.left: parent.left
         anchors.leftMargin: 12
         anchors.verticalCenter: parent.verticalCenter
-        width: 32
-        height: 32
-        radius: 8
-        color: "#33ffffff"
-
-        MagnifierIcon {
-            anchors.centerIn: parent
-            size: 16
-            color: "white"
-        }
+        text: "網"
+        color: Theme.accentText
+        font.family: Theme.kanjiFont
+        font.pixelSize: 15
     }
 
     Text {
-        anchors.left: badge.right
-        anchors.leftMargin: 12
+        anchors.left: glyph.right
+        anchors.leftMargin: 10
         anchors.right: kind.left
-        anchors.rightMargin: 12
+        anchors.rightMargin: 10
         anchors.verticalCenter: parent.verticalCenter
         elide: Text.ElideRight
-        text: "Rechercher « " + root.query + " » sur " + Theme.searchEngineName
-        color: "white"
+        text: "Chercher « " + root.query + " » sur " + Theme.searchEngineName
+        color: Theme.accentText
         font.family: Theme.fontFamily
-        font.pixelSize: 15
-        font.weight: Font.Medium
+        font.pixelSize: Theme.fontSize
     }
 
     Text {
         id: kind
         anchors.right: parent.right
-        anchors.rightMargin: 14
+        anchors.rightMargin: 10
         anchors.verticalCenter: parent.verticalCenter
-        text: "Web"
+        text: "↵"
         color: "#ccffffff"
-        font.family: Theme.fontFamily
-        font.pixelSize: 12
+        font.family: Theme.monoFont
+        font.pixelSize: Theme.fontSize
     }
 
     MouseArea {

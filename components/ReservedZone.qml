@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Wayland
 import qs.config
+import qs.services
 
 // Fenêtre invisible qui réserve l'espace d'un bord ("top", "bottom", "left", "right")
 PanelWindow {
@@ -8,7 +9,7 @@ PanelWindow {
     required property string side
 
     readonly property bool horizontal: side === "top" || side === "bottom"
-    readonly property int size: Theme.edges[side]
+    readonly property int size: side === "left" ? DockState.reserved : Theme.edges[side]
 
     color: "transparent"
     mask: Region {}

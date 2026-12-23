@@ -1,5 +1,6 @@
 import Quickshell
 import qs.config
+import qs.services
 
 // Zone floutée : tout l'écran moins la zone centrale aux coins arrondis,
 // plus la liste de résultats de la recherche
@@ -17,23 +18,23 @@ Region {
 
     // Centre, en deux rectangles qui laissent la place aux coins
     Region {
-        x: Theme.leftSize + Theme.radius
+        x: DockState.width + Theme.radius
         y: Theme.topSize
-        width: root.innerRight - Theme.leftSize - root.diameter
+        width: root.innerRight - DockState.width - root.diameter
         height: root.innerBottom - Theme.topSize
         intersection: Intersection.Subtract
     }
     Region {
-        x: Theme.leftSize
+        x: DockState.width
         y: Theme.topSize + Theme.radius
-        width: root.innerRight - Theme.leftSize
+        width: root.innerRight - DockState.width
         height: root.innerBottom - Theme.topSize - root.diameter
         intersection: Intersection.Subtract
     }
 
     // Les 4 coins
     CornerCut {
-        x: Theme.leftSize
+        x: DockState.width
         y: Theme.topSize
     }
     CornerCut {
@@ -41,7 +42,7 @@ Region {
         y: Theme.topSize
     }
     CornerCut {
-        x: Theme.leftSize
+        x: DockState.width
         y: root.innerBottom - root.diameter
     }
     CornerCut {
@@ -55,6 +56,6 @@ Region {
         y: root.dropdown.y
         width: root.dropdown.width
         height: root.dropdown.height
-        radius: Theme.launcherRadius
+        radius: Theme.menuRadius
     }
 }

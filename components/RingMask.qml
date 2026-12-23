@@ -1,5 +1,6 @@
 import Quickshell
 import qs.config
+import qs.services
 
 // Zone qui capte la souris : la bordure uniquement, le centre est traversé
 Region {
@@ -8,9 +9,9 @@ Region {
     y: 0
 
     Region {
-        x: Theme.leftSize
+        x: DockState.width
         y: Theme.topSize
-        width: root.width - Theme.leftSize - Theme.rightSize
+        width: root.width - DockState.width - Theme.rightSize
         height: root.height - Theme.topSize - Theme.bottomSize
         intersection: Intersection.Subtract
     }

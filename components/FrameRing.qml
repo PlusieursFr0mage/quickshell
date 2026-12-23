@@ -1,13 +1,14 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.config
+import qs.services
 
-// Bordure teintée : un seul tracé SVG (extérieur moins intérieur arrondi)
+// Cadre Ryoku : noir plein (extérieur moins intérieur arrondi) et filet ivoire le long du bord intérieur
 Shape {
     id: root
     preferredRendererType: Shape.CurveRenderer
 
-    readonly property real l: Theme.leftSize
+    readonly property real l: DockState.width
     readonly property real t: Theme.topSize
     readonly property real r: width - Theme.rightSize
     readonly property real b: height - Theme.bottomSize
@@ -27,6 +28,17 @@ Shape {
 
         PathSvg {
             path: root.outer + " " + root.inner
+        }
+    }
+
+    // Filet du bord intérieur
+    ShapePath {
+        fillColor: "transparent"
+        strokeColor: Theme.frameEdge
+        strokeWidth: 1
+
+        PathSvg {
+            path: root.inner
         }
     }
 }

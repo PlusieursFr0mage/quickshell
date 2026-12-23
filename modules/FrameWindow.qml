@@ -11,7 +11,7 @@ PanelWindow {
 
     // Le champ de recherche de la barre est actif sur cet écran
     readonly property bool searchActive: Launcher.active && Launcher.activeOutput === screen.name
-    readonly property bool showResults: searchActive && Launcher.trimmed !== ""
+    readonly property bool showResults: searchActive && Launcher.webFallback
 
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
@@ -69,6 +69,7 @@ PanelWindow {
     }
 
     Bar {
+        id: bar
         screenName: root.screen.name
         searchActive: root.searchActive
     }
@@ -78,8 +79,9 @@ PanelWindow {
     SearchResults {
         id: results
         visible: root.showResults
-        x: Math.min(root.width / 2 + Theme.barSearchOffset, root.width - width - 12)
-        y: Theme.topSize + 6
+        // Juste sous le champ de recherche de la barre
+        x: Math.min(bar.searchX, root.width - width - 12)
+        y: bar.searchBottom + 6
         z: 10
     }
 }

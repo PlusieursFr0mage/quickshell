@@ -6,7 +6,7 @@ Item {
     property string kind: "none"     // "wifi" | "wired" | "none"
     property real level: 0           // 0 à 1
     property color color: "white"
-    property color dimColor: Qt.rgba(1, 1, 1, 0.25)
+    property color dimColor: Qt.rgba(color.r, color.g, color.b, 0.25)
 
     readonly property int bars: Math.ceil(Math.min(1, Math.max(0, level)) * 4)
 

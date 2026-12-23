@@ -1,27 +1,30 @@
 import QtQuick
 import qs.config
 
-// Bouton de menu : fond teinté de la couleur d'accent
+// Entrée de menu, style Ryoku : texte à gauche, fond vermillon au survol
 Rectangle {
     id: root
     property string text: ""
-    property color accent: Theme.textColor
+    property color accent: Theme.textColor   // conservé pour compatibilité
     signal clicked()
 
-    implicitWidth: label.implicitWidth + 24
-    implicitHeight: 32
-    radius: 10
+    readonly property bool lit: mouse.containsMouse && enabled
+
+    implicitWidth: label.implicitWidth + 20
+    implicitHeight: 34
+    radius: Theme.menuItemRadius
     opacity: enabled ? 1 : 0.4
-    color: Qt.rgba(accent.r, accent.g, accent.b, mouse.containsMouse ? 0.3 : 0.16)
+    color: lit ? Theme.launcherSelection : "transparent"
 
     Text {
         id: label
-        anchors.centerIn: parent
+        anchors.left: parent.left
+        anchors.leftMargin: 10
+        anchors.verticalCenter: parent.verticalCenter
         text: root.text
-        color: root.accent
+        color: root.lit ? Theme.accentText : Theme.textColor
         font.family: Theme.fontFamily
-        font.pixelSize: 12
-        font.weight: Font.Medium
+        font.pixelSize: Theme.fontSize
     }
 
     MouseArea {

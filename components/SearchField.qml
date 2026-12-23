@@ -1,11 +1,11 @@
 import QtQuick
 import qs.config
 
-// Champ de recherche compact en forme de pilule (pour la barre)
+// Champ de recherche Ryoku : cartouche laqué, kanji 検, filet vermillon quand il a le clavier
 Item {
     id: root
     property string text: ""
-    property string placeholder: "Search"
+    property string placeholder: "Rechercher"
     property bool active: false
 
     signal edited(string value)
@@ -22,36 +22,36 @@ Item {
             input.focus = false
     }
 
-    Rectangle {
-        width: parent.width
-        height: Theme.backgroundSize
-        anchors.verticalCenter: parent.verticalCenter
-        radius: Theme.backgroundRadius
-        color: root.active ? "#00000000" : Theme.background
+    Cartouche {
+        anchors.fill: parent
+        padding: 0
+        lit: root.active
+        hoverFrame: false
     }
 
-    MagnifierIcon {
-        id: loupe
+    KanjiTag {
+        id: tag
         anchors.left: parent.left
-        anchors.leftMargin: 10
+        anchors.leftMargin: 11
         anchors.verticalCenter: parent.verticalCenter
-        size: 13
-        color: Theme.mutedColor
+        text: "検"
+        color: root.active ? Theme.vermilion : Theme.mutedColor
     }
 
     TextInput {
         id: input
-        anchors.left: loupe.right
-        anchors.leftMargin: 8
+        anchors.left: tag.right
+        anchors.leftMargin: 9
         anchors.right: parent.right
-        anchors.rightMargin: 10
+        anchors.rightMargin: 11
         anchors.verticalCenter: parent.verticalCenter
         clip: true
         text: root.text
         color: Theme.textColor
         selectionColor: Theme.launcherSelection
+        selectedTextColor: Theme.accentText
         font.family: Theme.fontFamily
-        font.pixelSize: 13
+        font.pixelSize: Theme.fontSize
 
         onTextEdited: root.edited(text)
         onAccepted: root.submit()
@@ -78,7 +78,7 @@ Item {
             text: root.placeholder
             color: Theme.mutedColor
             font.family: Theme.fontFamily
-            font.pixelSize: 13
+            font.pixelSize: Theme.fontSize
         }
     }
 

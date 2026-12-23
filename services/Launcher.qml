@@ -173,7 +173,7 @@ Singleton {
         running: true
         command: [
             "sh", "-c",
-            "find \"$HOME/$1\" -maxdepth 2 -type f -iname '*.AppImage' 2>/dev/null | sort",
+            "find \"$1\" -maxdepth 2 -type f -iname '*.AppImage' 2>/dev/null | sort",
             "sh", Theme.appImageDir
         ]
 

@@ -3,24 +3,23 @@ import qs.components
 import qs.config
 import qs.services
 
-// Batterie pour la barre : icône à gauche, pourcentage à droite
-Rectangle {
+// Batterie, style Ryoku : pile fine à gauche, pourcentage à droite
+Row {
+    visible: Battery.available
+    spacing: 6
 
-    anchors.verticalCenter: parent.verticalCenter
-    width: icon.implicitWidth + Theme.backgroundGap
-    height: Theme.backgroundSize
-    color: Theme.background
-    radius: Theme.backgroundRadius
-
-    // Batterie pour la barre : icône avec le pourcentage à l'intérieur
     BatteryIcon {
-        id: icon
         anchors.verticalCenter: parent.verticalCenter
-        anchors.horizontalCenter: parent.horizontalCenter
-        visible: Battery.available
         level: Battery.level
-        percent: Battery.percent
         charging: Battery.charging
         color: Battery.accent
+    }
+
+    Text {
+        anchors.verticalCenter: parent.verticalCenter
+        text: Battery.percent + " %"
+        color: Battery.percent <= Theme.batteryLowLevel ? Battery.accent : Theme.mutedColor
+        font.family: Theme.monoFont
+        font.pixelSize: Theme.smallFontSize
     }
 }

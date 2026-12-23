@@ -16,6 +16,7 @@ Canvas {
     // Mode compact : showAxes: false retire la grille et les échelles
     property bool showAxes: true
     property real lineWidth: 2
+    property bool area: true          // false : courbes seules, sans aire dégradée
 
     readonly property int labelWidth: showAxes ? 40 : 0
     readonly property int labelHeight: showAxes ? 18 : 2
@@ -26,79 +27,80 @@ Canvas {
     onHeightChanged: requestPaint()
 
     onPaint: {
-        const ctx = getContext("2d")
-        ctx.clearRect(0, 0, width, height)
+        const ctx = getContext("2d");
+        ctx.clearRect(0, 0, width, height);
 
-        const left = labelWidth
-        const top = topPadding
-        const plotW = width - labelWidth
-        const plotH = height - labelHeight - topPadding
-        const step = plotW / (samples - 1)
+        const left = labelWidth;
+        const top = topPadding;
+        const plotW = width - labelWidth;
+        const plotH = height - labelHeight - topPadding;
+        const step = plotW / (samples - 1);
 
-        const py = val => top + plotH - Math.max(0, Math.min(val, maxValue)) / maxValue * plotH
+        const py = val => top + plotH - Math.max(0, Math.min(val, maxValue)) / maxValue * plotH;
 
         if (showAxes) {
-            ctx.font = "11px \"" + Theme.fontFamily + "\""
-            ctx.textBaseline = "middle"
-            ctx.lineWidth = 1
+            ctx.font = "11px \"" + Theme.fontFamily + "\"";
+            ctx.textBaseline = "middle";
+            ctx.lineWidth = 1;
 
             // Grille et échelle verticale
-            ctx.textAlign = "right"
+            ctx.textAlign = "right";
             for (const t of ticks) {
-                const y = py(t)
-                ctx.strokeStyle = Theme.gridColor
-                ctx.beginPath()
-                ctx.moveTo(left, y)
-                ctx.lineTo(width, y)
-                ctx.stroke()
-                ctx.fillStyle = Theme.mutedColor
-                ctx.fillText(t + unit, left - 6, y)
+                const y = py(t);
+                ctx.strokeStyle = Theme.gridColor;
+                ctx.beginPath();
+                ctx.moveTo(left, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+                ctx.fillStyle = Theme.mutedColor;
+                ctx.fillText(t + unit, left - 6, y);
             }
 
             // Échelle horizontale (temps)
-            const labelY = top + plotH + labelHeight / 2 + 2
-            ctx.fillStyle = Theme.mutedColor
-            ctx.textAlign = "left"
-            ctx.fillText("-" + duration + " s", left, labelY)
-            ctx.textAlign = "center"
-            ctx.fillText("-" + (duration / 2) + " s", left + plotW / 2, labelY)
-            ctx.textAlign = "right"
-            ctx.fillText("0", width, labelY)
+            const labelY = top + plotH + labelHeight / 2 + 2;
+            ctx.fillStyle = Theme.mutedColor;
+            ctx.textAlign = "left";
+            ctx.fillText("-" + duration + " s", left, labelY);
+            ctx.textAlign = "center";
+            ctx.fillText("-" + (duration / 2) + " s", left + plotW / 2, labelY);
+            ctx.textAlign = "right";
+            ctx.fillText("0", width, labelY);
         }
 
         // Séries
         for (const s of series) {
-            const v = s.values
-            const n = v.length
+            const v = s.values;
+            const n = v.length;
             if (n < 2)
-                continue
-
-            const c = s.color
-            const x0 = left + (samples - n) * step
-            const baseline = top + plotH
+                continue;
+            const c = s.color;
+            const x0 = left + (samples - n) * step;
+            const baseline = top + plotH;
 
             // Aire sous la courbe
-            const gradient = ctx.createLinearGradient(0, top, 0, baseline)
-            gradient.addColorStop(0, Qt.rgba(c.r, c.g, c.b, 0.35))
-            gradient.addColorStop(1, Qt.rgba(c.r, c.g, c.b, 0))
-            ctx.beginPath()
-            ctx.moveTo(x0, baseline)
-            for (let i = 0; i < n; i++)
-                ctx.lineTo(x0 + i * step, py(v[i]))
-            ctx.lineTo(x0 + (n - 1) * step, baseline)
-            ctx.closePath()
-            ctx.fillStyle = gradient
-            ctx.fill()
+            if (area) {
+                const gradient = ctx.createLinearGradient(0, top, 0, baseline);
+                gradient.addColorStop(0, Qt.rgba(c.r, c.g, c.b, 0.35));
+                gradient.addColorStop(1, Qt.rgba(c.r, c.g, c.b, 0));
+                ctx.beginPath();
+                ctx.moveTo(x0, baseline);
+                for (let i = 0; i < n; i++)
+                    ctx.lineTo(x0 + i * step, py(v[i]));
+                ctx.lineTo(x0 + (n - 1) * step, baseline);
+                ctx.closePath();
+                ctx.fillStyle = gradient;
+                ctx.fill();
+            }
 
             // Courbe
-            ctx.beginPath()
-            ctx.moveTo(x0, py(v[0]))
+            ctx.beginPath();
+            ctx.moveTo(x0, py(v[0]));
             for (let i = 1; i < n; i++)
-                ctx.lineTo(x0 + i * step, py(v[i]))
-            ctx.strokeStyle = c
-            ctx.lineWidth = lineWidth
-            ctx.lineJoin = "round"
-            ctx.stroke()
+                ctx.lineTo(x0 + i * step, py(v[i]));
+            ctx.strokeStyle = c;
+            ctx.lineWidth = lineWidth;
+            ctx.lineJoin = "round";
+            ctx.stroke();
         }
     }
 }
