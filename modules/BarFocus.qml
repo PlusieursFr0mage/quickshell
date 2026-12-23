@@ -8,7 +8,7 @@ import qs.services
 Item {
     id: root
 
-    readonly property var window: Niri.focusedWindow
+    readonly property var window: Umbriel.focusedWindow
     readonly property string appId: window ? (window.app_id || "") : ""
 
     // Entrée .desktop correspondante (donne l'icône)

@@ -29,9 +29,9 @@ Rectangle {
         return ""
     }
 
-    // Ouverte si une fenêtre niri porte le nom de la commande (kitty, firefox, org.gnome.Nautilus…)
+    // Ouverte si une fenêtre Umbriel porte le nom de la commande (kitty, firefox, org.gnome.Nautilus…)
     readonly property bool running: program !== ""
-        && Object.values(Niri.windows).some(w => (w.app_id || "").toLowerCase().includes(root.program.toLowerCase()))
+        && Object.values(Umbriel.windows).some(w => (w.app_id || "").toLowerCase().includes(root.program.toLowerCase()))
 
     width: Theme.dockItemSize
     height: Theme.dockItemSize

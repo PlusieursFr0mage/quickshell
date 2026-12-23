@@ -1,0 +1,16 @@
+# Extrait à ajouter à ~/.config/umbriel/config.toml
+# (garde tes entrées existantes dans chaque section)
+
+[general]
+# Lance Quickshell au démarrage d'Umbriel (une seule fois, pas au rechargement de la config)
+autostart = ["qs"]
+
+[keybinds]
+# Place le clavier dans le champ de recherche de la barre
+"Mod+Space" = "spawn qs ipc call launcher toggle"
+# Affiche ou masque le dock (animation à rebond)
+"Mod+Shift+D" = "spawn qs ipc call dock toggle"
+
+# Le cadre est opaque : aucune règle de flou n'est nécessaire.
+# Laisse [animation.layers] désactivé (valeur par défaut) : le dock anime lui-même son apparition,
+# une animation du compositeur par-dessus provoquerait des saccades.

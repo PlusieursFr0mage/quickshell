@@ -125,7 +125,7 @@ Singleton {
     readonly property int dockSpacing: 10
     readonly property int dockPadding: 12
     readonly property int dockAnimationDuration: 320  // ms
-    readonly property real dockBounce: 1           // force du rebond (1 = léger, 3 = très élastique)
+    readonly property real dockBounce: 1              // force du rebond (1 = léger, 3 = très élastique)
 
     // ── Widgets de bureau ───────────────────────────────────
     readonly property int widgetRadius: 24

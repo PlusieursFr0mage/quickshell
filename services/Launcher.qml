@@ -24,9 +24,9 @@ Singleton {
 
     onQueryChanged: selected = 0
 
-    // Écran qui a le focus selon niri ("" si inconnu)
+    // Écran qui a le focus selon Umbriel ("" si inconnu)
     function currentOutput() {
-        const ws = Niri.workspaces.find(w => w.is_focused)
+        const ws = Umbriel.workspaces.find(w => w.is_focused)
         return ws ? (ws.output || "") : ""
     }
 

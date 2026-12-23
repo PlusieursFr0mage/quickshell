@@ -18,7 +18,7 @@ Singleton {
     readonly property real width: Math.max(0, animatedWidth)
 
     // Espace réservé aux fenêtres : change d'un coup, sans animation,
-    // pour que niri ne redimensionne pas les fenêtres à chaque image
+    // pour que le compositeur ne redimensionne pas les fenêtres à chaque image
     readonly property int reserved: shown ? Theme.leftSize : Theme.rightSize
 
     // 0 = masqué, 1 = affiché (peut dépasser pendant le rebond)

@@ -2,12 +2,12 @@ import QtQuick
 import qs.config
 import qs.services
 
-// Espaces niri, style Ryoku : 8 emplacements fixes en kanji, l'actif sur fond vermillon
+// Espaces Umbriel, style Ryoku : 8 emplacements fixes en kanji, l'actif sur fond vermillon
 Row {
     id: root
     required property string screenName
 
-    readonly property var list: Niri.forOutput(screenName)
+    readonly property var list: Umbriel.forOutput(screenName)
 
     spacing: 2
 
@@ -40,7 +40,7 @@ Row {
                 opacity: slot.workspace !== null ? 1 : 0.4
                 font.family: Theme.kanjiFont
                 font.pixelSize: 14
-                font.weight: Font.Light
+                font.weight: 650
             }
 
             MouseArea {
@@ -49,7 +49,7 @@ Row {
                 hoverEnabled: true
                 enabled: slot.workspace !== null
                 cursorShape: Qt.PointingHandCursor
-                onClicked: Niri.focusWorkspace(slot.index + 1)
+                onClicked: Umbriel.focusWorkspace(root.screenName, slot.index + 1)
             }
         }
     }
