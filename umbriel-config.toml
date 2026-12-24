@@ -10,6 +10,10 @@ autostart = ["qs"]
 "Mod+Space" = "spawn qs ipc call launcher toggle"
 # Affiche ou masque le dock (animation à rebond)
 "Mod+Shift+D" = "spawn qs ipc call dock toggle"
+# Affiche ou masque la barre (animation à rebond)
+"Mod+Shift+B" = "spawn qs ipc call bar toggle"
+# Passe au mode de disposition suivant
+"Mod+Shift+L" = "workspace-set-layout toggle"
 
 # Le cadre est opaque : aucune règle de flou n'est nécessaire.
 # Laisse [animation.layers] désactivé (valeur par défaut) : le dock anime lui-même son apparition,

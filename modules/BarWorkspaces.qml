@@ -40,7 +40,7 @@ Row {
                 opacity: slot.workspace !== null ? 1 : 0.4
                 font.family: Theme.kanjiFont
                 font.pixelSize: 14
-                font.weight: 650
+                font.weight: Font.Light
             }
 
             MouseArea {

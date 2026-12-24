@@ -89,6 +89,10 @@ Singleton {
     readonly property color batteryLow: gold
     readonly property color batteryCritical: vermilion
 
+    // ── Mode de disposition Umbriel ─────────────────────────
+    readonly property color layoutMain: vermilion    // fenêtre principale du logo
+    readonly property color layoutOther: ash         // autres fenêtres
+
     // ── Réseau ──────────────────────────────────────────────
     readonly property int barNetworkMaxWidth: 160
     readonly property color networkGood: ivory
@@ -114,7 +118,7 @@ Singleton {
     readonly property int menuItemRadius: 7
 
     readonly property string searchEngineName: "DuckDuckGo"
-    readonly property string searchUrl: "https://duckduckgo.com/?q=%s"
+    readonly property string searchUrl: "https://duckduckgo.com/?q=!cgpt%20%s"
     readonly property string searchBrowserId: "helium"            // nom cherché parmi les applications
     readonly property var searchBrowserFallback: ["helium"]       // commande si l'application est introuvable
     readonly property string appImageDir: "/home/asahi/Apps"      // chemin complet du dossier
@@ -124,8 +128,8 @@ Singleton {
     readonly property int dockItemRadius: 11
     readonly property int dockSpacing: 10
     readonly property int dockPadding: 12
-    readonly property int dockAnimationDuration: 320  // ms
-    readonly property real dockBounce: 1              // force du rebond (1 = léger, 3 = très élastique)
+    readonly property int dockAnimationDuration: 520  // ms
+    readonly property real dockBounce: 2.2           // force du rebond (1 = léger, 3 = très élastique)
 
     // ── Widgets de bureau ───────────────────────────────────
     readonly property int widgetRadius: 24

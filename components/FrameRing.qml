@@ -9,7 +9,7 @@ Shape {
     preferredRendererType: Shape.CurveRenderer
 
     readonly property real l: DockState.width
-    readonly property real t: Theme.topSize
+    readonly property real t: BarState.height
     readonly property real r: width - Theme.rightSize
     readonly property real b: height - Theme.bottomSize
     readonly property real rad: Theme.radius

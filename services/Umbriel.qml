@@ -6,7 +6,7 @@ import QtQuick
 // Pont vers le compositeur Umbriel (remplace Niri.qml).
 // Écoute « umbriel subscribe workspaces,windows » : chaque événement est un instantané complet.
 // Expose les mêmes données qu'avant, normalisées :
-//   workspaces : [{ id, idx (1, 2, 3…), index (valeur d'Umbriel), name, output, is_active, is_focused }]
+//   workspaces : [{ id, idx (1, 2, 3…), index (valeur d'Umbriel), name, output, layout, is_active, is_focused }]
 //   windows    : { id: { id, app_id, title, workspace } }
 //   focusedWindow : la fenêtre au premier plan, ou null
 Singleton {
@@ -32,6 +32,20 @@ Singleton {
         if (ws.output !== "")
             args.push("--output", ws.output)
         Quickshell.execDetached(args)
+    }
+
+    // Mode de disposition suivant : scrolling, dwindle, master, stacking.
+    // Umbriel n'agit que sur l'espace actif : si le focus est sur un autre écran, on l'amène d'abord ici
+    function nextLayout(ws) {
+        if (!ws)
+            return
+        const elsewhere = !ws.is_focused && workspaces.some(w => w.is_focused)
+        if (elsewhere && ws.output !== "")
+            Quickshell.execDetached(["sh", "-c",
+                'umbriel msg workspace-switch --index "$1" --output "$2" && umbriel msg workspace-set-layout toggle',
+                "sh", String(ws.index), ws.output])
+        else
+            Quickshell.execDetached(["umbriel", "msg", "workspace-set-layout", "toggle"])
     }
 
     // ── Normalisation : accepte les variantes de noms de champs ──
@@ -75,6 +89,7 @@ Singleton {
                 index: index,
                 name: String(pick(w, ["name", "display_name"], "")),
                 output: String(pick(w, ["output", "output_name", "monitor"], "")),
+                layout: String(pick(w, ["layout"], "")).toLowerCase(),
                 is_active: Boolean(pick(w, ["active", "is_active", "visible"], false)),
                 is_focused: Boolean(pick(w, ["focused", "is_focused"], false))
             }

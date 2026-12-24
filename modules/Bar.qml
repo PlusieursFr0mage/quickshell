@@ -4,7 +4,7 @@ import qs.services
 
 // Barre du haut, même ordre qu'avant, mais chaque élément se place à côté du précédent :
 // à gauche  sceau | moniteur · espaces · OBS · recherche · application
-// à droite  réseau · batterie
+// à droite  disposition Umbriel · réseau · batterie
 // Un élément masqué ou plus large décale automatiquement ses voisins.
 Item {
     id: root
@@ -13,12 +13,16 @@ Item {
 
     // Position du champ, pour ouvrir la recherche web juste en dessous
     readonly property real searchX: left.x + searchBar.x
-    readonly property real searchBottom: left.y + searchBar.y + searchBar.height
+    readonly property real searchBottom: y + left.y + searchBar.y + searchBar.height
 
-    anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
     height: Theme.topSize
+
+    // Glisse avec le bord haut du cadre ; entièrement hors écran une fois masquée.
+    // Pas de « visible: false » : le champ de recherche doit pouvoir recevoir le clavier
+    y: BarState.height - Theme.topSize - Theme.bottomSize * Math.max(0, 1 - BarState.progress)
+    opacity: Math.max(0, Math.min(1, BarState.progress * 1.4))
 
     BarSeal {
         id: seal
@@ -68,6 +72,11 @@ Item {
         anchors.rightMargin: Theme.barEndMargin
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.barSpacing * 2
+
+        BarLayout {
+            anchors.verticalCenter: parent.verticalCenter
+            screenName: root.screenName
+        }
 
         BarNetwork {
             anchors.verticalCenter: parent.verticalCenter

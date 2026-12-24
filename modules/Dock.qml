@@ -5,7 +5,7 @@ import qs.services
 // Dock : glisse avec le bord gauche du cadre (même rebond), s'efface une fois masqué
 Item {
     anchors.top: parent.top
-    anchors.topMargin: Theme.topSize
+    anchors.topMargin: BarState.height
     anchors.bottom: parent.bottom
     anchors.bottomMargin: Theme.bottomSize
     width: Theme.leftSize

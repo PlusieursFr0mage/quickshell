@@ -51,7 +51,7 @@ Item {
         anchor.item: root
         anchor.edges: Edges.Bottom
         anchor.gravity: Edges.Bottom
-        visible: root.menuOpen
+        visible: root.menuOpen && BarState.open
         color: "transparent"
         implicitWidth: 240
         implicitHeight: panel.height + 8

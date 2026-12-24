@@ -19,27 +19,27 @@ Region {
     // Centre, en deux rectangles qui laissent la place aux coins
     Region {
         x: DockState.width + Theme.radius
-        y: Theme.topSize
+        y: BarState.height
         width: root.innerRight - DockState.width - root.diameter
-        height: root.innerBottom - Theme.topSize
+        height: root.innerBottom - BarState.height
         intersection: Intersection.Subtract
     }
     Region {
         x: DockState.width
-        y: Theme.topSize + Theme.radius
+        y: BarState.height + Theme.radius
         width: root.innerRight - DockState.width
-        height: root.innerBottom - Theme.topSize - root.diameter
+        height: root.innerBottom - BarState.height - root.diameter
         intersection: Intersection.Subtract
     }
 
     // Les 4 coins
     CornerCut {
         x: DockState.width
-        y: Theme.topSize
+        y: BarState.height
     }
     CornerCut {
         x: root.innerRight - root.diameter
-        y: Theme.topSize
+        y: BarState.height
     }
     CornerCut {
         x: DockState.width

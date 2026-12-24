@@ -10,9 +10,9 @@ Region {
 
     Region {
         x: DockState.width
-        y: Theme.topSize
+        y: BarState.height
         width: root.width - DockState.width - Theme.rightSize
-        height: root.height - Theme.topSize - Theme.bottomSize
+        height: root.height - BarState.height - Theme.bottomSize
         intersection: Intersection.Subtract
     }
 }

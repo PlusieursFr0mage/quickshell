@@ -9,7 +9,9 @@ PanelWindow {
     required property string side
 
     readonly property bool horizontal: side === "top" || side === "bottom"
-    readonly property int size: side === "left" ? DockState.reserved : Theme.edges[side]
+    readonly property int size: side === "left" ? DockState.reserved
+        : side === "top" ? BarState.reserved
+        : Theme.edges[side]
 
     color: "transparent"
     mask: Region {}
