@@ -1,0 +1,16 @@
+#!/bin/sh
+# remove-volume.sh URI CHEMIN : efface un disque, sauf s'il sert encore
+URI=$1; . "$(dirname "$0")/common.sh"
+refresh_pools
+xml=$(printf '%s' "$2" | sed "s/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g")
+for u in $(v list --all --uuid); do
+    # Réglages enregistrés, et ce que la machine allumée utilise en ce moment
+    { v dumpxml --inactive "$u"; v dumpxml "$u"; } | grep -qF "='$xml'" && fail "Utilisé par « $(v domname "$u") »"
+done
+pools | while read -r p; do
+    v vol-list "$p" | sed 's/[[:space:]]\{2,\}.*//; s/^[[:space:]]*//; /^$/d' | while read -r n; do
+        # Base d'un autre disque (instantané, copie légère) : l'effacer le détruirait
+        v vol-dumpxml --pool "$p" "$n" | sed -n '/<backingStore>/,/<\/backingStore>/p' | grep -qF "<path>$xml</path>" && echo "$n"
+    done
+done | { read -r user && fail "Sert de base à « $user »"; true; } || exit 1
+v vol-delete "$2"

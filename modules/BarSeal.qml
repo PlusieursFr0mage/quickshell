@@ -1,17 +1,13 @@
 import QtQuick
+import qs.components
 import qs.config
 
-// Sceau 力 de Ryoku, au-dessus du dock
+// Logo de la barre : une pivoine aux couleurs du thème, au-dessus du dock
 Item {
     width: Theme.leftSize
     height: Theme.topSize
 
-    Text {
+    PeonyIcon {
         anchors.centerIn: parent
-        text: "力"
-        color: Theme.workspaceColor
-        font.family: Theme.kanjiFont
-        font.pixelSize: Theme.sealSize
-        font.weight: Font.Black
     }
 }

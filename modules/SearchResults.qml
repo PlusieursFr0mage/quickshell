@@ -5,7 +5,7 @@ import qs.services
 
 // Sous le champ de recherche : uniquement la recherche web, quand aucune application ne correspond
 // (Entrée lance toujours la meilleure application trouvée, sans l'afficher)
-Rectangle {
+CutRect {
     id: root
     width: Theme.searchResultsWidth
     height: list.implicitHeight

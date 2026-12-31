@@ -7,18 +7,18 @@ import QtQuick
 Singleton {
 
     // ── Palette Ryoku ───────────────────────────────────────
-    readonly property color ink: "#000000"           // fond
-    readonly property color ivory: "#e8e0cf"         // texte principal
-    readonly property color ash: "#aeab94"           // texte secondaire
-    readonly property color vermilion: "#e2342a"     // actif, sélection, enregistrement
-    readonly property color gold: "#d9a441"          // second accent
-    readonly property color line: "#262420"          // traits : ivoire à 14 % sur noir
-    readonly property color lacquer: "#0b0908"       // cartouches et menus
-    readonly property color hover: "#1a1917"         // survol : ivoire à 10 % sur noir
-    readonly property color accentText: "#ffffff"    // texte sur fond vermillon
+    readonly property color ink: IroPalette.ink           // fond
+    readonly property color ivory: IroPalette.ivory         // texte principal
+    readonly property color ash: IroPalette.ash           // texte secondaire
+    readonly property color vermilion: IroPalette.vermilion     // actif, sélection, enregistrement
+    readonly property color gold: IroPalette.gold          // second accent
+    readonly property color line: IroPalette.line          // traits : ivoire à 14 % sur noir
+    readonly property color lacquer: IroPalette.lacquer       // cartouches et menus
+    readonly property color hover: IroPalette.hover         // survol : ivoire à 10 % sur noir
+    readonly property color accentText: IroPalette.accentText    // texte sur fond vermillon
 
     // ── Polices ─────────────────────────────────────────────
-    readonly property string fontFamily: "Inter"
+    readonly property string fontFamily: "Saira"
     readonly property string monoFont: "JetBrains Mono"
     readonly property string kanjiFont: "Noto Sans CJK JP"
     readonly property int fontSize: 13
@@ -53,7 +53,7 @@ Singleton {
     readonly property int sealSize: 25               // sceau 力
 
     // Disposition : chaque élément se place à côté du précédent
-    readonly property int barSpacing: 10             // espace entre deux éléments voisins
+    readonly property int barSpacing: 5             // espace entre deux éléments voisins
     readonly property int barStartMargin: 4          // entre le sceau et le premier élément
     readonly property int barEndMargin: 16           // entre le dernier élément et le bord droit
     readonly property int kanjiTagSize: 13           // petits kanji d'étiquette
@@ -86,8 +86,8 @@ Singleton {
     readonly property int batteryLowLevel: 20
     readonly property int batteryCriticalLevel: 10
     readonly property color batteryCharging: gold
-    readonly property color batteryLow: gold
-    readonly property color batteryCritical: vermilion
+    readonly property color batteryLow: IroPalette.warn
+    readonly property color batteryCritical: IroPalette.alert
 
     // ── Mode de disposition Umbriel ─────────────────────────
     readonly property color layoutMain: vermilion    // fenêtre principale du logo
@@ -96,14 +96,14 @@ Singleton {
     // ── Réseau ──────────────────────────────────────────────
     readonly property int barNetworkMaxWidth: 160
     readonly property color networkGood: ivory
-    readonly property color networkFair: gold
-    readonly property color networkPoor: vermilion
+    readonly property color networkFair: IroPalette.warn
+    readonly property color networkPoor: IroPalette.alert
 
     // ── OBS ─────────────────────────────────────────────────
     readonly property string obsWebSocketUrl: "ws://127.0.0.1:4455"
     readonly property string obsIcon: "/home/asahi/.config/quickshell/obs.svg"   // vide = icône du système
     readonly property int obsIconSize: 17
-    readonly property color obsRecording: vermilion
+    readonly property color obsRecording: IroPalette.alert
     readonly property color menuColor: lacquer
 
     // ── Recherche ───────────────────────────────────────────
@@ -118,7 +118,7 @@ Singleton {
     readonly property int menuItemRadius: 7
 
     readonly property string searchEngineName: "DuckDuckGo"
-    readonly property string searchUrl: "https://duckduckgo.com/?q=!cgpt%20%s"
+    readonly property string searchUrl: "https://duckduckgo.com/?q=!ppx%20%s"
     readonly property string searchBrowserId: "helium"            // nom cherché parmi les applications
     readonly property var searchBrowserFallback: ["helium"]       // commande si l'application est introuvable
     readonly property string appImageDir: "/home/asahi/Apps"      // chemin complet du dossier

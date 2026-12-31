@@ -1,0 +1,177 @@
+import QtQuick
+import qs.components
+import qs.config
+import qs.services
+
+// Panneau météo : il sort du dock, dans l'angle bas gauche. Son fond et ses raccords
+// arrondis sont dessinés par le cadre (FrameRing) ; ici, seulement la taille et le contenu.
+// Il suit le dock : masqué avec lui, il revient quand le dock est de nouveau en place
+Item {
+    id: root
+    required property string screenName
+    readonly property bool open: Weather.output === screenName && DockState.shown && DockState.progress > 0.85
+
+    // 0 rentré, 1 sorti. Départ doux, longue décélération, sans rebond ; retour plus court
+    property real reach: open ? 1 : 0
+    Behavior on reach {
+        NumberAnimation {
+            duration: root.open ? 620 : 420
+            easing.type: Easing.BezierSpline
+            easing.bezierCurve: root.open ? [0.3, 0, 0, 1, 1, 1] : [0.4, 0, 0.1, 1, 1, 1]
+        }
+    }
+
+    x: DockState.width
+    anchors.bottom: parent.bottom
+    anchors.bottomMargin: Theme.bottomSize
+    // Grandit depuis l'angle, dans les deux sens
+    width: WeatherConfig.panelWidth * reach
+    height: WeatherConfig.panelHeight * (0.55 + 0.45 * reach)
+    visible: reach > 0
+    clip: true
+
+    // Le contenu garde sa place et se révèle en fondu, un peu après le panneau
+    Item {
+        id: content
+        anchors.bottom: parent.bottom
+        width: WeatherConfig.panelWidth
+        height: WeatherConfig.panelHeight
+        opacity: 0
+        x: -18
+
+        states: State {
+            name: "shown"
+            when: root.open
+            PropertyChanges {
+                content.opacity: 1
+                content.x: 0
+            }
+        }
+        transitions: [
+            Transition {
+                to: "shown"
+                SequentialAnimation {
+                    PauseAnimation { duration: 190 }
+                    ParallelAnimation {
+                        NumberAnimation { property: "opacity"; duration: 300; easing.type: Easing.OutCubic }
+                        NumberAnimation { property: "x"; duration: 450; easing.type: Easing.OutQuint }
+                    }
+                }
+            },
+            Transition {
+                from: "shown"
+                NumberAnimation { property: "opacity"; duration: 130; easing.type: Easing.OutCubic }
+                NumberAnimation { property: "x"; duration: 420; easing.type: Easing.InOutCubic }
+            }
+        ]
+
+        // Grand kanji du temps
+        Text {
+            anchors.right: parent.right
+            anchors.rightMargin: 18
+            anchors.top: parent.top
+            anchors.topMargin: 6
+            text: Weather.kanji
+            color: Theme.vermilion
+            font.family: Theme.kanjiFont
+            font.pixelSize: 68
+            font.weight: Font.Black
+        }
+
+        Text {
+            id: place
+            x: 16
+            y: 18
+            width: 170
+            elide: Text.ElideRight
+            text: Weather.city !== "" ? Weather.city : "Météo"
+            color: Theme.mutedColor
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSize
+            font.weight: Font.Medium
+        }
+
+        Text {
+            id: degrees
+            x: 13
+            anchors.top: place.bottom
+            anchors.topMargin: 2
+            text: Weather.temperature
+            color: Theme.textColor
+            font.family: Theme.fontFamily
+            font.pixelSize: 52
+            font.weight: Font.ExtraBold
+        }
+
+        Text {
+            id: words
+            x: 16
+            anchors.top: degrees.bottom
+            anchors.topMargin: 0
+            width: 170
+            elide: Text.ElideRight
+            text: Weather.description
+            color: Theme.textColor
+            font.family: Theme.fontFamily
+            font.pixelSize: 14
+            font.weight: Font.DemiBold
+        }
+
+        // Minimum et maximum du jour
+        Text {
+            anchors.right: parent.right
+            anchors.rightMargin: 20
+            anchors.baseline: words.baseline
+            visible: Weather.available
+            text: Weather.available ? "↓" + Math.round(Weather.now.min) + "°  ↑" + Math.round(Weather.now.max) + "°" : ""
+            color: Theme.mutedColor
+            font.family: Theme.monoFont
+            font.pixelSize: 12
+        }
+
+        Rectangle {
+            id: rule
+            x: 16
+            anchors.top: words.bottom
+            anchors.topMargin: 14
+            width: parent.width - 36
+            height: 1
+            color: Theme.line
+        }
+
+        Row {
+            anchors.left: rule.left
+            anchors.right: rule.right
+            anchors.top: rule.bottom
+            anchors.topMargin: 12
+
+            Repeater {
+                model: Weather.available ? [
+                    ["Ressenti", Math.round(Weather.now.feels) + "°"],
+                    ["Humidité", Math.round(Weather.now.humidity) + " %"],
+                    ["Vent", Math.round(Weather.now.wind) + " km/h"]
+                ] : []
+
+                Column {
+                    required property var modelData
+                    width: rule.width / 3
+                    spacing: 3
+
+                    Text {
+                        text: modelData[0]
+                        color: Theme.mutedColor
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.smallFontSize
+                    }
+                    Text {
+                        text: modelData[1]
+                        color: Theme.textColor
+                        font.family: Theme.monoFont
+                        font.pixelSize: 13
+                        font.weight: Font.Medium
+                    }
+                }
+            }
+        }
+    }
+}

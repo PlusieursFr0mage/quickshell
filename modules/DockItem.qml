@@ -1,12 +1,13 @@
 import Quickshell
 import Quickshell.Widgets
 import QtQuick
+import qs.components
 import qs.config
 import qs.services
 
 // Bouton du dock, style Ryoku : logo de l'application, filet ivoire au survol,
 // trait vermillon à gauche quand l'application est ouverte
-Rectangle {
+CutRect {
     id: root
     required property string icon
     required property var command
@@ -51,10 +52,18 @@ Rectangle {
         visible: root.running
         x: -10
         anchors.verticalCenter: parent.verticalCenter
-        width: 3
-        height: 16
+        width: 2
+        height: 22
         radius: 2
         color: Theme.vermilion
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: -2
+            radius: 3
+            visible: Irezumi.glow
+            color: Qt.alpha(Theme.vermilion, 0.25)
+        }
     }
 
     IconImage {

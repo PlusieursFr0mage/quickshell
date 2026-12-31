@@ -1,23 +1,22 @@
 import QtQuick
 import qs.config
 
-// Cartouche Ryoku : fond laqué, filet ivoire au survol seulement, filet vermillon quand il est actif
-Rectangle {
+// Cartouche de la barre : fond laqué, bordure discrète (la nuance du thème juste au-dessus du fond),
+// vermillon quand il est actif
+CutRect {
     id: root
     default property alias content: inner.data
     property bool lit: false
+    property bool pressable: false          // s'éclaircit au survol
     property int padding: 10
-    property bool hoverFrame: true          // false : jamais de filet au survol
     readonly property bool hovered: hover.hovered
 
     implicitWidth: inner.childrenRect.width + padding * 2
     implicitHeight: Theme.backgroundSize
     radius: Theme.backgroundRadius
-    color: Theme.background
+    color: pressable && hovered ? Theme.hover : Theme.background
     border.width: 1
-    border.color: lit ? Theme.vermilion
-        : hovered && hoverFrame ? Theme.glassBorder
-        : "transparent"
+    border.color: lit ? Theme.vermilion : Theme.line
 
     Behavior on border.color {
         ColorAnimation {
@@ -27,6 +26,7 @@ Rectangle {
 
     HoverHandler {
         id: hover
+        cursorShape: root.pressable ? Qt.PointingHandCursor : Qt.ArrowCursor
     }
 
     Item {

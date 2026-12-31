@@ -1,34 +1,41 @@
 import QtQuick
+import Quickshell
 import qs.components
 import qs.config
 import qs.services
 
-// Réseau, style Ryoku : « Wi-Fi » ou « LAN » suivi des barres de qualité ; nom et pourcentage au survol
-Row {
+// Réseau, style Ryoku : « Wi-Fi » ou « LAN » suivi des barres de qualité ;
+// un clic ouvre (ou ferme) Musen, le gestionnaire Wi-Fi
+Cartouche {
     id: root
-    spacing: 6
+    pressable: true
 
-    readonly property string label: NetworkState.kind === "wifi"
-        ? (hover.hovered ? NetworkState.name + " · " + NetworkState.percent + " %" : "Wi-Fi")
+    readonly property string label: NetworkState.kind === "wifi" ? "Wi-Fi"
         : NetworkState.kind === "wired" ? "LAN"
         : "Hors ligne"
 
-    Text {
+    Row {
         anchors.verticalCenter: parent.verticalCenter
-        text: root.label
-        color: Theme.mutedColor
-        font.family: Theme.monoFont
-        font.pixelSize: Theme.smallFontSize
+        spacing: 6
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: root.label
+            color: Theme.mutedColor
+            font.family: Theme.monoFont
+            font.pixelSize: Theme.smallFontSize
+        }
+
+        NetworkIcon {
+            anchors.verticalCenter: parent.verticalCenter
+            kind: NetworkState.kind
+            level: NetworkState.quality
+            color: NetworkState.accent
+        }
     }
 
-    NetworkIcon {
-        anchors.verticalCenter: parent.verticalCenter
-        kind: NetworkState.kind
-        level: NetworkState.quality
-        color: NetworkState.accent
-    }
-
-    HoverHandler {
-        id: hover
+    TapHandler {
+        margin: root.padding
+        onTapped: Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/musen"])
     }
 }

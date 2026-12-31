@@ -20,7 +20,7 @@ PanelWindow {
         radius: Theme.widgetRadius
     }
 
-    Rectangle {
+    CutRect {
         id: glass
         anchors.fill: parent
         radius: Theme.widgetRadius

@@ -4,7 +4,7 @@ import qs.services
 
 // Barre du haut, même ordre qu'avant, mais chaque élément se place à côté du précédent :
 // à gauche  sceau | moniteur · espaces · OBS · recherche · application
-// à droite  disposition Umbriel · réseau · batterie
+// à droite  disposition Umbriel · volume · Bluetooth · réseau · batterie
 // Un élément masqué ou plus large décale automatiquement ses voisins.
 Item {
     id: root
@@ -71,11 +71,19 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: Theme.barEndMargin
         anchors.verticalCenter: parent.verticalCenter
-        spacing: Theme.barSpacing * 2
+        spacing: Theme.barSpacing
 
         BarLayout {
             anchors.verticalCenter: parent.verticalCenter
             screenName: root.screenName
+        }
+
+        BarVolume {
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
+        BarBluetooth {
+            anchors.verticalCenter: parent.verticalCenter
         }
 
         BarNetwork {

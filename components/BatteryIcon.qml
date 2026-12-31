@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 import qs.config
 
-// Pile fine, style Ryoku : contour de 1 px, jauge pleine, éclair en charge
+// Pile fine : contour de 1 px, jauge en quatre segments (pleine sans la touche sci-fi), éclair en charge
 Item {
     id: root
     property real level: 0           // 0 à 1
@@ -20,7 +20,7 @@ Item {
     Rectangle {
         width: root.bodyWidth
         height: root.bodyHeight
-        radius: 3
+        radius: Irezumi.cut ? 0 : 3
         color: "transparent"
         border.width: 1
         border.color: root.color
@@ -36,8 +36,27 @@ Item {
         color: root.color
     }
 
-    // Jauge
+    // Jauge : quatre segments
+    Row {
+        visible: Irezumi.cut
+        x: 3
+        y: 3
+        spacing: 1
+
+        Repeater {
+            model: 4
+
+            Rectangle {
+                required property int index
+                width: 3.25
+                height: root.bodyHeight - 6
+                color: root.level > index * 0.25 ? root.color : Theme.line
+            }
+        }
+    }
+    // Jauge pleine
     Rectangle {
+        visible: !Irezumi.cut
         x: root.pad
         y: root.pad
         width: Math.round((root.bodyWidth - root.pad * 2) * Math.min(1, Math.max(0, root.level)))

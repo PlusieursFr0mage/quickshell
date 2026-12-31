@@ -1,0 +1,25 @@
+import QtQuick
+import qs.config
+
+// Processeur sur la dernière minute, en barres
+Row {
+    id: root
+    property var values: []
+    readonly property real ceiling: Math.max(10, ...values)
+
+    height: 40
+    spacing: 1
+
+    Repeater {
+        model: 60
+
+        Rectangle {
+            required property int index
+            readonly property real value: root.values[index - 60 + root.values.length] || 0
+            anchors.bottom: parent.bottom
+            width: (root.width - 59) / 60
+            height: Math.max(1, root.height * value / root.ceiling)
+            color: value > 0 ? Theme.vermilion : Theme.line
+        }
+    }
+}

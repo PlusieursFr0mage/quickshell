@@ -1,0 +1,39 @@
+import QtQuick
+import qs.config
+
+// Interrupteur
+Rectangle {
+    id: root
+    property bool on: false
+    signal clicked()
+
+    implicitWidth: 40
+    implicitHeight: 22
+    radius: 11
+    opacity: enabled ? 1 : 0.35
+    color: on ? Theme.vermilion : Theme.hover
+    border.width: 1
+    border.color: on ? Theme.vermilion : Theme.line
+
+    Rectangle {
+        x: root.on ? parent.width - width - 4 : 4
+        anchors.verticalCenter: parent.verticalCenter
+        width: 14
+        height: 14
+        radius: 7
+        color: root.on ? Theme.accentText : Theme.mutedColor
+
+        Behavior on x {
+            NumberAnimation {
+                duration: 160
+                easing.type: Easing.OutCubic
+            }
+        }
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.clicked()
+    }
+}

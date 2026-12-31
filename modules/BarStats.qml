@@ -3,10 +3,9 @@ import qs.components
 import qs.config
 import qs.services
 
-// Mini moniteur : kanji 計, courbes CPU (vermillon) et RAM (or) superposées, valeurs en JetBrains Mono
+// Mini moniteur : kanji 計, courbes CPU (rouge) et RAM (indigo) superposées, valeurs en JetBrains Mono
 Cartouche {
     anchors.verticalCenter: parent.verticalCenter
-    hoverFrame: false
 
     Row {
         anchors.verticalCenter: parent.verticalCenter
@@ -25,9 +24,10 @@ Cartouche {
             showAxes: false
             area: false
             lineWidth: 1.5
+            marks: Irezumi.cut ? 12 : 0
 
             series: [
-                { values: SystemStats.ramHistory, color: Theme.ramColor },
+                { values: SystemStats.ramHistory, color: Irezumi.indigo },
                 { values: SystemStats.cpuHistory, color: Theme.cpuColor }
             ]
         }
@@ -43,7 +43,7 @@ Cartouche {
             }
             Text {
                 text: "RAM " + String(Math.round(SystemStats.ram)).padStart(3, " ") + " %"
-                color: Theme.ramColor
+                color: Irezumi.indigo
                 font.family: Theme.monoFont
                 font.pixelSize: 10
             }

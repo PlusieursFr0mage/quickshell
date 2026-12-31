@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // Ligne « Chercher sur le web », style Ryoku : fond vermillon, kanji 網 (le glyphe du navigateur)
-Rectangle {
+CutRect {
     id: root
     required property string query
 

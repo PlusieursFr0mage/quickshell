@@ -26,7 +26,6 @@ Item {
         anchors.fill: parent
         padding: 0
         lit: root.active
-        hoverFrame: false
     }
 
     KanjiTag {

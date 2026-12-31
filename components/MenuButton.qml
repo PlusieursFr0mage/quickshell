@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // Entrée de menu, style Ryoku : texte à gauche, fond vermillon au survol
-Rectangle {
+CutRect {
     id: root
     property string text: ""
     property color accent: Theme.textColor   // conservé pour compatibilité

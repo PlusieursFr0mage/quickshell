@@ -63,7 +63,7 @@ Item {
                 id: menuHover
             }
 
-            Rectangle {
+            CutRect {
                 id: panel
                 anchors.top: parent.top
                 anchors.topMargin: 8
@@ -92,7 +92,8 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "録"
                             font.pixelSize: 20
-                            font.weight: Font.Black
+                            font.family: Irezumi.brushFont
+                            font.weight: Irezumi.brushWeight
                             color: Obs.recording ? Theme.vermilion : Theme.mutedColor
                         }
 

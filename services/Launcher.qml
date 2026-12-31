@@ -144,7 +144,13 @@ Singleton {
     }
 
     function launch(entry) {
-        entry.execute()
+        // Quickshell coupe mal les commandes à guillemets simples (Tor Browser) :
+        // on les confie telles quelles au shell, sans les codes %u, %k…
+        const line = entry.execString || ""
+        if (line.includes("'"))
+            Quickshell.execDetached(["sh", "-c", line.replace(/%[a-zA-Z]/g, "")])
+        else
+            entry.execute()
         deactivate()
     }
 

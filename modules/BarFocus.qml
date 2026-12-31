@@ -1,11 +1,12 @@
 import Quickshell
 import Quickshell.Widgets
 import QtQuick
+import qs.components
 import qs.config
 import qs.services
 
 // Application au premier plan : son icône seule
-Item {
+Cartouche {
     id: root
 
     readonly property var window: Umbriel.focusedWindow
@@ -20,12 +21,12 @@ Item {
         return icon.startsWith("/") ? "file://" + icon : Quickshell.iconPath(icon, true)
     }
 
-    implicitWidth: 18
-    implicitHeight: 18
+    visible: iconSource !== ""
+    padding: 6
 
     IconImage {
-        anchors.fill: parent
-        visible: root.iconSource !== ""
+        anchors.verticalCenter: parent.verticalCenter
+        implicitSize: 18
         source: root.iconSource
     }
 }

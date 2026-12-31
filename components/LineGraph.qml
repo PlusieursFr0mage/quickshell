@@ -16,6 +16,7 @@ Canvas {
     // Mode compact : showAxes: false retire la grille et les échelles
     property bool showAxes: true
     property real lineWidth: 2
+    property int marks: 0             // graduations verticales, tous les n pixels (0 : aucune)
     property bool area: true          // false : courbes seules, sans aire dégradée
 
     readonly property int labelWidth: showAxes ? 40 : 0
@@ -65,6 +66,12 @@ Canvas {
             ctx.fillText("-" + (duration / 2) + " s", left + plotW / 2, labelY);
             ctx.textAlign = "right";
             ctx.fillText("0", width, labelY);
+        }
+
+        if (marks > 0) {
+            ctx.fillStyle = Theme.gridColor;
+            for (let x = 0; x < width; x += marks)
+                ctx.fillRect(x, 0, 1, height);
         }
 
         // Séries

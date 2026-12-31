@@ -4,22 +4,26 @@ import qs.config
 import qs.services
 
 // Batterie, style Ryoku : pile fine à gauche, pourcentage à droite
-Row {
+Cartouche {
     visible: Battery.available
-    spacing: 6
 
-    BatteryIcon {
+    Row {
         anchors.verticalCenter: parent.verticalCenter
-        level: Battery.level
-        charging: Battery.charging
-        color: Battery.accent
-    }
+        spacing: 6
 
-    Text {
-        anchors.verticalCenter: parent.verticalCenter
-        text: Battery.percent + " %"
-        color: Battery.percent <= Theme.batteryLowLevel ? Battery.accent : Theme.mutedColor
-        font.family: Theme.monoFont
-        font.pixelSize: Theme.smallFontSize
+        BatteryIcon {
+            anchors.verticalCenter: parent.verticalCenter
+            level: Battery.level
+            charging: Battery.charging
+            color: Battery.accent
+        }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: Battery.percent + " %"
+            color: Battery.percent <= Theme.batteryLowLevel ? Battery.accent : Theme.mutedColor
+            font.family: Theme.monoFont
+            font.pixelSize: Theme.smallFontSize
+        }
     }
 }

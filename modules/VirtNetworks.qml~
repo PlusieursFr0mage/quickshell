@@ -1,0 +1,51 @@
+import QtQuick
+import qs.components
+import qs.config
+import qs.services
+
+// Réseaux virtuels
+DockerList {
+    owner: Virt
+    values: Virt.networks
+    addHint: "Nom d’un nouveau réseau"
+    addText: "Créer"
+    onAdded: text => Virt.createNetwork(text)
+    empty: "Aucun réseau. Crée-en un pour relier tes machines à Internet."
+
+    delegate: DockerItem {
+        id: row
+        required property var modelData
+        width: ListView.view.width
+        kanji: "網"
+        on: modelData.active
+        busy: Virt.busy[modelData.key] !== undefined
+        title: modelData.name
+        detail: ({ nat: "Internet partagé", route: "Routé", bridge: "Pont", isolé: "Isolé" })[modelData.mode] + (modelData.address !== "" ? "  ·  " + modelData.address : "") + (modelData.users.length > 0 ? "  ·  " + modelData.users.join(", ") : "")
+        opened: Virt.selectedKey === modelData.key
+        onClicked: Virt.selectedKey = opened ? "" : modelData.key
+
+        side: Toggle {
+            anchors.verticalCenter: parent.verticalCenter
+            enabled: !row.busy
+            on: row.modelData.active
+            onClicked: Virt.toggleNetwork(row.modelData)
+        }
+
+        Flow {
+            width: parent.width
+            spacing: 6
+
+            Chip {
+                text: "Démarrage automatique"
+                selected: row.modelData.autostart
+                onClicked: Virt.autostartNetwork(row.modelData)
+            }
+            ConfirmChip {
+                visible: row.modelData.users.length === 0
+                label: "Supprimer"
+                question: "Confirmer"
+                onConfirmed: Virt.removeNetwork(row.modelData)
+            }
+        }
+    }
+}
