@@ -2,31 +2,25 @@ import QtQuick
 import qs.config
 
 // Bouton : plein quand il est principal, à filet sinon
-CutRect {
+Box {
     id: root
     property string text: ""
     property bool primary: false
+    readonly property bool aim: true        // cible du cadre orange
     signal clicked()
 
     implicitWidth: label.implicitWidth + 28
     implicitHeight: 34
-    radius: 9
     opacity: enabled ? 1 : 0.4
-    color: primary ? (mouse.containsMouse ? Qt.lighter(Theme.vermilion, 1.12) : Theme.vermilion)
-        : mouse.containsMouse ? Theme.hover : "transparent"
-    border.width: primary ? 0 : 1
-    border.color: Theme.line
-
-    Glow {
-        radius: root.radius
-        visible: root.primary && root.enabled && Irezumi.glow
-    }
+    color: !primary ? "transparent" : mouse.containsMouse ? Theme.vermilion : Theme.ivory
+    border.width: 1
+    border.color: primary ? color : mouse.containsMouse ? Theme.ivory : Theme.line
 
     Text {
         id: label
         anchors.centerIn: parent
         text: root.text
-        color: root.primary ? Theme.accentText : Theme.textColor
+        color: root.primary ? Theme.ink : Theme.textColor
         font.family: Theme.fontFamily
         font.pixelSize: 12
         font.weight: root.primary ? Font.DemiBold : Font.Medium

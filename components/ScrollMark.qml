@@ -9,7 +9,6 @@ Rectangle {
 
     visible: page !== null && page.contentHeight > page.height + 1
     width: 3
-    radius: 2
     height: visible ? Math.max(28, page.height * page.height / page.contentHeight) : 0
     y: visible ? offset + (page.contentY - page.originY) / (page.contentHeight - page.height) * (page.height - height) : 0
     color: Theme.line

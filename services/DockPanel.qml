@@ -1,18 +1,19 @@
 pragma Singleton
 import Quickshell
+import Quickshell.Io
 import QtQuick
 import qs.config
 
-// Panneau qui sort du dock, dans l'angle bas gauche : un seul à la fois ("weather", "tailscale", "docker" ou "virt")
+// Outil ouvert par-dessus le bureau : un seul à la fois ("weather", "tailscale", "docker", "virt",
+// "wallpapers", "themes", "bluetooth", "wifi", "sound" ou "processes")
 Singleton {
     id: root
 
     property string name: WeatherConfig.openAtStart ? "weather" : ""
-    property string output: Quickshell.screens.length > 0 ? Quickshell.screens[0].name : ""   // écran où il sort
+    property string output: Quickshell.screens.length > 0 ? Quickshell.screens[0].name : ""   // écran où il s'ouvre
 
-    // Un panneau est sorti : un clic ailleurs le ferme, sauf pendant qu'on choisit un fichier
-    // dans une autre fenêtre
-    readonly property bool dismissable: name !== "" && DockState.shown && !Tailscale.sending && !Docker.picking && !Virt.picking
+    // Un clic ailleurs le ferme, sauf pendant qu'on choisit un fichier dans une autre fenêtre
+    readonly property bool dismissable: !Tailscale.sending && !Docker.picking && !Virt.picking
 
     function close() {
         name = ""
@@ -20,23 +21,60 @@ Singleton {
     function isOpen(panel, screenName) {
         return name === panel && output === screenName
     }
-
     function toggle(panel, screenName) {
         if (isOpen(panel, screenName)) {
             name = ""
         } else {
+            Hub.clear()
             output = screenName
             name = panel
         }
     }
-
-    // Depuis un raccourci : dock masqué, on le fait revenir avec le panneau
     function toggleFromShortcut(panel) {
-        if (!DockState.shown) {
-            DockState.shown = true
-            if (name === panel)
-                return
+        toggle(panel, name !== "" ? output : Launcher.defaultOutput())
+    }
+
+    // Raccourcis : qs ipc call fonds toggle, et de même themes, bluetooth, wifi, son, processus
+    IpcHandler {
+        target: "fonds"
+
+        function toggle(): void {
+            root.toggleFromShortcut("wallpapers")
         }
-        toggle(panel, name !== "" ? output : Quickshell.screens[0].name)
+    }
+    IpcHandler {
+        target: "themes"
+
+        function toggle(): void {
+            root.toggleFromShortcut("themes")
+        }
+    }
+    IpcHandler {
+        target: "bluetooth"
+
+        function toggle(): void {
+            root.toggleFromShortcut("bluetooth")
+        }
+    }
+    IpcHandler {
+        target: "wifi"
+
+        function toggle(): void {
+            root.toggleFromShortcut("wifi")
+        }
+    }
+    IpcHandler {
+        target: "son"
+
+        function toggle(): void {
+            root.toggleFromShortcut("sound")
+        }
+    }
+    IpcHandler {
+        target: "processus"
+
+        function toggle(): void {
+            root.toggleFromShortcut("processes")
+        }
     }
 }

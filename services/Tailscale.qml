@@ -39,7 +39,7 @@ Singleton {
     property string message: ""
     property bool failed: false
     readonly property bool working: action.running
-    readonly property bool watched: DockPanel.name === "tailscale" && DockState.shown
+    readonly property bool watched: DockPanel.name === "tailscale"
 
     // ── Appareils ──
 
@@ -94,9 +94,9 @@ Singleton {
     function shortName(p) {
         return (p.DNSName || "").split(".")[0] || p.HostName || "?"
     }
-    function kanjiOf(device) {
+    function signOf(device) {
         const os = device.os.toLowerCase()
-        return /android|ios|iphone/.test(os) ? "電" : /tvos/.test(os) ? "映" : /linux|windows|macos|bsd/.test(os) ? "机" : "器"
+        return /android|ios|iphone/.test(os) ? "phone" : /tvos/.test(os) ? "screen" : /linux|windows|macos|bsd/.test(os) ? "screen" : "device"
     }
     function exitName(p) {
         return p.location ? p.location.Country + (p.location.City ? " · " + p.location.City : "") : p.name

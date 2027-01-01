@@ -9,13 +9,13 @@ Item {
     id: root
     property var usage: ({})        // { type: { TotalCount, Active, Size, Reclaimable } }
 
-    // type de « docker system df », kanji, titre, explication, commande, question
+    // type de « docker system df », dessin, titre, explication, commande, question
     readonly property var parts: [
-        ["Containers", "箱", "Conteneurs arrêtés", "Supprime tous les conteneurs arrêtés", ["container", "prune", "-f"], "Tout supprimer ?"],
-        ["Images", "層", "Images inutilisées", "Retéléchargées au besoin", ["image", "prune", "-a", "-f"], "Tout supprimer ?"],
-        ["Build Cache", "築", "Cache de construction", "Accélère « docker build », sans autre utilité", ["builder", "prune", "-a", "-f"], "Vider le cache ?"],
-        ["Local Volumes", "庫", "Volumes inutilisés", "Leurs données seront perdues", ["volume", "prune", "-a", "-f"], "Effacer ces données ?"],
-        ["", "網", "Réseaux inutilisés", "Ceux qu’aucun conteneur n’utilise", ["network", "prune", "-f"], "Tout supprimer ?"]
+        ["Containers", "box", "Conteneurs arrêtés", "Supprime tous les conteneurs arrêtés", ["container", "prune", "-f"], "Tout supprimer ?"],
+        ["Images", "layers", "Images inutilisées", "Retéléchargées au besoin", ["image", "prune", "-a", "-f"], "Tout supprimer ?"],
+        ["Build Cache", "build", "Cache de construction", "Accélère « docker build », sans autre utilité", ["builder", "prune", "-a", "-f"], "Vider le cache ?"],
+        ["Local Volumes", "store", "Volumes inutilisés", "Leurs données seront perdues", ["volume", "prune", "-a", "-f"], "Effacer ces données ?"],
+        ["", "net", "Réseaux inutilisés", "Ceux qu’aucun conteneur n’utilise", ["network", "prune", "-f"], "Tout supprimer ?"]
     ]
 
     Component.onCompleted: reader.running = true

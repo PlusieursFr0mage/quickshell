@@ -3,19 +3,18 @@ import qs.components
 import qs.config
 import qs.services
 
-// Contenu du panneau météo ; sa place et son animation viennent de DockBay
+// Contenu du panneau météo
 Item {
     id: content
 
-    // Grand kanji du temps
-    DecodeText {
+    // Grand dessin du temps
+    Sign {
         anchors.right: parent.right
         anchors.rightMargin: 18
         anchors.top: parent.top
-        anchors.topMargin: 6
-        text: Weather.kanji
-        font.pixelSize: 76
-        font.weight: Irezumi.brushWeight
+        anchors.topMargin: 20
+        text: Weather.sign
+        font.pixelSize: 60
     }
 
     Text {
@@ -31,23 +30,21 @@ Item {
         font.weight: Font.Medium
     }
 
-    Text {
+    DotText {
         id: degrees
-        x: 13
+        x: 16
         anchors.top: place.bottom
-        anchors.topMargin: 2
-        text: Weather.temperature
-        color: Theme.textColor
-        font.family: Irezumi.titleFont
-        font.pixelSize: 52
-        font.weight: Font.Bold
+        anchors.topMargin: 12
+        text: Weather.temperature.replace("–", "-")
+        dot: 5
+        gap: 1.5
     }
 
     Text {
         id: words
         x: 16
         anchors.top: degrees.bottom
-        anchors.topMargin: 0
+        anchors.topMargin: 12
         width: 170
         elide: Text.ElideRight
         text: Weather.description

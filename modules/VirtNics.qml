@@ -170,10 +170,9 @@ Item {
             spacing: 14
 
             // État du moment
-            CutRect {
+            Box {
                 width: parent.width
                 height: 44
-                radius: 10
                 visible: root.nic !== null
                 color: Theme.lacquer
 

@@ -1,11 +1,11 @@
 import QtQuick
 import qs.config
 
-// Ligne dépliable du panneau Docker : kanji, nom, détail, à droite un contenu libre (side) ;
+// Ligne dépliable du panneau Docker : dessin, nom, détail, à droite un contenu libre (side) ;
 // un clic montre le reste
-CutRect {
+Box {
     id: root
-    property string kanji: ""
+    property string sign: ""
     property bool on: false
     property bool alert: false
     property bool busy: false
@@ -17,7 +17,6 @@ CutRect {
     signal clicked()
 
     height: 52 + (opened ? extraColumn.height + 12 : 0)
-    radius: 10
     color: opened ? Theme.hover : mouse.containsMouse ? Theme.lacquer : "transparent"
     clip: true
 
@@ -45,17 +44,14 @@ CutRect {
         onClicked: root.clicked()
     }
 
-    Text {
+    Sign {
         id: glyph
         x: 10
         y: 13
         width: 24
-        horizontalAlignment: Text.AlignHCenter
-        text: root.kanji
+        text: root.sign
         color: root.alert ? Theme.gold : root.on ? Theme.vermilion : Theme.mutedColor
-        font.family: Theme.kanjiFont
         font.pixelSize: 19
-        font.weight: root.on ? Font.Normal : Font.Light
 
         // Respire pendant une action
         SequentialAnimation on opacity {

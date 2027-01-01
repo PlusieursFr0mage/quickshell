@@ -11,7 +11,7 @@ Singleton {
 
     // ── Panneau ──
 
-    readonly property bool watched: DockPanel.name === "docker" && DockState.shown
+    readonly property bool watched: DockPanel.name === "docker"
     property int page: 0            // conteneurs, ports, images, volumes, ménage
     property string view: ""        // "" | logs | edit | compose : grande page, le panneau s'élargit
     property var target: null       // ce que montre cette page
@@ -538,8 +538,8 @@ Singleton {
     function crashed(c) {
         return c.oom || c.state === "restarting" || !c.running && c.state !== "created" && ![0, 137, 143, 130].includes(c.exitCode)
     }
-    function kanji(c) {
-        return crashed(c) || c.health === "unhealthy" ? "危" : c.paused ? "休" : c.running ? "動" : "眠"
+    function sign(c) {
+        return crashed(c) || c.health === "unhealthy" ? "warn" : c.paused ? "pause" : c.running ? "play" : "sleep"
     }
 
     // ── Ports ──

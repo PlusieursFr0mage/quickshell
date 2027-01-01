@@ -80,7 +80,7 @@ Singleton {
             }
         }
         onStatusChanged: {
-            if (status !== WebSocket.Open)
+            if (socket.status !== WebSocket.Open)
                 root.reset()
         }
     }

@@ -15,7 +15,7 @@ ListView {
         values: Tailscale.devices
     }
 
-    delegate: CutRect {
+    delegate: Box {
         id: row
         required property var modelData
         readonly property bool opened: Tailscale.selectedId === modelData.key
@@ -23,7 +23,6 @@ ListView {
 
         width: root.width
         height: opened ? 52 + actions.height + 12 : 52
-        radius: 10
         color: drop.containsDrag ? Theme.line : opened ? Theme.hover : mouse.containsMouse ? Theme.lacquer : "transparent"
         border.width: drop.containsDrag ? 1 : 0
         border.color: Theme.vermilion
@@ -55,18 +54,15 @@ ListView {
             }
         }
 
-        Text {
+        Sign {
             id: glyph
             x: 10
             y: 13
             width: 24
-            horizontalAlignment: Text.AlignHCenter
-            text: Tailscale.kanjiOf(row.modelData)
+            text: Tailscale.signOf(row.modelData)
             color: row.modelData.online ? Theme.vermilion : Theme.mutedColor
             opacity: row.modelData.online ? 1 : 0.5
-            font.family: Theme.kanjiFont
             font.pixelSize: 19
-            font.weight: Font.Light
         }
         Column {
             anchors.left: glyph.right
@@ -100,7 +96,7 @@ ListView {
             anchors.rightMargin: 12
             y: 18
             text: row.modelData.expired ? "Clé expirée" : row.ping !== "" ? row.ping : Tailscale.pathOf(row.modelData)
-            color: row.modelData.expired ? Theme.vermilion : row.modelData.address !== "" && row.modelData.online || row.ping.includes("direct") ? Irezumi.green : Theme.mutedColor
+            color: row.modelData.expired ? Theme.vermilion : row.modelData.address !== "" && row.modelData.online || row.ping.includes("direct") ? Theme.textColor : Theme.mutedColor
             font.family: Theme.fontFamily
             font.pixelSize: Theme.smallFontSize
         }

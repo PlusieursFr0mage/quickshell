@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // Champ de texte à filet
-CutRect {
+Box {
     id: root
     property alias text: input.text
     property alias input: input
@@ -11,7 +11,6 @@ CutRect {
     signal accepted()
 
     implicitHeight: 36
-    radius: 9
     color: "transparent"
     border.width: 1
     border.color: wrong ? Theme.vermilion : input.activeFocus ? Theme.vermilion : Theme.line

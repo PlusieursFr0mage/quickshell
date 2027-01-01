@@ -85,12 +85,11 @@ Item {
         }
     }
 
-    CutRect {
+    Box {
         anchors.top: tools.bottom
         anchors.topMargin: 12
         anchors.bottom: parent.bottom
         width: parent.width
-        radius: 10
         color: Theme.ink
         border.width: 1
         border.color: Theme.line

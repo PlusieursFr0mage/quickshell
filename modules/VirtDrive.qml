@@ -142,10 +142,9 @@ Item {
         width: parent.width
 
         // État du moment
-        CutRect {
+        Box {
             width: parent.width
             height: 44
-            radius: 10
             visible: root.drive !== null
             color: Theme.lacquer
 

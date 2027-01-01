@@ -20,38 +20,38 @@ Singleton {
     readonly property string temperature: available ? Math.round(now.temperature) + "°" : "–°"
     readonly property var sky: describe(available ? now.code : -1)
     readonly property string kind: sky[0]
-    readonly property string kanji: sky[1]
+    readonly property string sign: sky[1]
     readonly property string description: available ? sky[2] : problem !== "" ? problem : "Chargement…"
     readonly property bool day: !available || now.day
 
-    // Codes météo de l'OMM → [dessin, kanji, texte]
+    // Codes météo de l'OMM → [dessin, dessin, texte]
     function describe(code) {
         const day = now === null || now.day
         switch (code) {
-        case 0: return ["clear", "晴", day ? "Ciel dégagé" : "Nuit claire"]
-        case 1: return ["clear", "晴", "Peu nuageux"]
-        case 2: return ["partly", "曇", "Éclaircies"]
-        case 3: return ["cloud", "曇", "Couvert"]
-        case 45: return ["fog", "霧", "Brouillard"]
-        case 48: return ["fog", "霧", "Brouillard givrant"]
-        case 51: case 53: case 55: return ["rain", "雨", "Bruine"]
-        case 56: case 57: return ["rain", "雨", "Bruine verglaçante"]
-        case 61: return ["rain", "雨", "Pluie faible"]
-        case 63: return ["rain", "雨", "Pluie"]
-        case 65: return ["rain", "雨", "Forte pluie"]
-        case 66: case 67: return ["rain", "雨", "Pluie verglaçante"]
-        case 71: return ["snow", "雪", "Neige faible"]
-        case 73: return ["snow", "雪", "Neige"]
-        case 75: return ["snow", "雪", "Forte neige"]
-        case 77: return ["snow", "雪", "Neige en grains"]
-        case 80: return ["rain", "雨", "Averses faibles"]
-        case 81: return ["rain", "雨", "Averses"]
-        case 82: return ["rain", "雨", "Fortes averses"]
-        case 85: case 86: return ["snow", "雪", "Averses de neige"]
-        case 95: case 97: return ["storm", "雷", "Orage"]
-        case 96: case 99: return ["storm", "雷", "Orage et grêle"]
+        case 0: return ["clear", "sun", day ? "Ciel dégagé" : "Nuit claire"]
+        case 1: return ["clear", "sun", "Peu nuageux"]
+        case 2: return ["partly", "cloud", "Éclaircies"]
+        case 3: return ["cloud", "cloud", "Couvert"]
+        case 45: return ["fog", "fog", "Brouillard"]
+        case 48: return ["fog", "fog", "Brouillard givrant"]
+        case 51: case 53: case 55: return ["rain", "rain", "Bruine"]
+        case 56: case 57: return ["rain", "rain", "Bruine verglaçante"]
+        case 61: return ["rain", "rain", "Pluie faible"]
+        case 63: return ["rain", "rain", "Pluie"]
+        case 65: return ["rain", "rain", "Forte pluie"]
+        case 66: case 67: return ["rain", "rain", "Pluie verglaçante"]
+        case 71: return ["snow", "snow", "Neige faible"]
+        case 73: return ["snow", "snow", "Neige"]
+        case 75: return ["snow", "snow", "Forte neige"]
+        case 77: return ["snow", "snow", "Neige en grains"]
+        case 80: return ["rain", "rain", "Averses faibles"]
+        case 81: return ["rain", "rain", "Averses"]
+        case 82: return ["rain", "rain", "Fortes averses"]
+        case 85: case 86: return ["snow", "snow", "Averses de neige"]
+        case 95: case 97: return ["storm", "storm", "Orage"]
+        case 96: case 99: return ["storm", "storm", "Orage et grêle"]
         }
-        return ["cloud", "空", "Ciel inconnu"]
+        return ["cloud", "cloud", "Ciel inconnu"]
     }
 
     // Données anciennes (réveil de l'ordinateur) : on actualise à l'ouverture du panneau

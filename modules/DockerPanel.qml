@@ -9,11 +9,11 @@ Item {
     id: root
     property real listWidth: 440
     readonly property bool listing: Docker.view === ""
-    // Ce qui empêche d'aller plus loin : [kanji, titre, explication, bouton]
+    // Ce qui empêche d'aller plus loin : [dessin, titre, explication, bouton]
     readonly property var obstacle: ({
-            missing: ["無", "Docker n’est pas installé", "Dans un terminal : sudo dnf install moby-engine docker-cli docker-compose", ""],
-            stopped: ["眠", "Docker est arrêté", "Il démarrera ensuite avec l’ordinateur.\n\n" + Docker.serverError, "Démarrer"],
-            denied: ["禁", "Ton compte n’a pas accès à Docker", "Il faut rejoindre le groupe « docker », puis fermer ta session et la rouvrir. Ce groupe donne les mêmes pouvoirs que root.", "Donner l’accès"]
+            missing: ["empty", "Docker n’est pas installé", "Dans un terminal : sudo dnf install moby-engine docker-cli docker-compose", ""],
+            stopped: ["sleep", "Docker est arrêté", "Il démarrera ensuite avec l’ordinateur.\n\n" + Docker.serverError, "Démarrer"],
+            denied: ["forbid", "Ton compte n’a pas accès à Docker", "Il faut rejoindre le groupe « docker », puis fermer ta session et la rouvrir. Ce groupe donne les mêmes pouvoirs que root.", "Donner l’accès"]
         })[Docker.problem] || null
 
     // Garde le clavier d'une page à l'autre
@@ -49,14 +49,13 @@ Item {
             }
         }
 
-        DecodeText {
+        Sign {
             id: seal
             x: 16
             y: 9
-            text: "港"
-            tone: Docker.usable && Docker.runningCount > 0 ? Theme.vermilion : Theme.mutedColor
+            text: "crate"
+            color: Docker.usable && Docker.runningCount > 0 ? Theme.vermilion : Theme.mutedColor
             font.pixelSize: 40
-            font.weight: Irezumi.brushWeight
         }
         Column {
             anchors.left: seal.right
@@ -67,9 +66,9 @@ Item {
             Text {
                 text: "Docker"
                 color: Theme.textColor
-                font.family: Irezumi.titleFont
+                font.family: Viseur.titleFont
                 font.pixelSize: 17
-                font.weight: Font.Bold
+                font.weight: Font.Medium
             }
             Text {
                 text: !Docker.usable ? "Conteneurs" : Docker.runningCount + (Docker.runningCount > 1 ? " actifs sur " : " actif sur ") + Docker.containers.length
@@ -142,13 +141,11 @@ Item {
             visible: root.obstacle !== null
             spacing: 10
 
-            Text {
+            Sign {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: root.obstacle ? root.obstacle[0] : ""
                 color: Theme.line
-                font.family: Irezumi.brushFont
                 font.pixelSize: 84
-                font.weight: Irezumi.brushWeight
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -215,15 +212,13 @@ Item {
             : Docker.view === "edit" ? (Docker.target && Docker.target.raw ? "Modifier " + Docker.target.name : "Nouveau conteneur") : ""
         onWantedChanged: if (wanted !== "") title = wanted
 
-        Text {
+        Sign {
             id: largeSeal
             x: 16
             y: 12
-            text: Docker.view === "logs" ? "録" : Docker.view === "compose" ? "組" : "箱"
+            text: Docker.view === "logs" ? "record" : Docker.view === "compose" ? "group" : "box"
             color: Theme.vermilion
-            font.family: Irezumi.brushFont
             font.pixelSize: 36
-            font.weight: Irezumi.brushWeight
         }
         Text {
             anchors.left: largeSeal.right
@@ -234,9 +229,9 @@ Item {
             elide: Text.ElideRight
             text: large.title
             color: Theme.textColor
-            font.family: Irezumi.titleFont
+            font.family: Viseur.titleFont
             font.pixelSize: 17
-            font.weight: Font.Bold
+            font.weight: Font.Medium
         }
         ActionButton {
             id: back

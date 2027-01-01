@@ -9,11 +9,11 @@ Item {
     id: root
     property real listWidth: 440
     readonly property bool listing: Virt.view === ""
-    // Ce qui empêche d'aller plus loin : [kanji, titre, explication, bouton]
+    // Ce qui empêche d'aller plus loin : [dessin, titre, explication, bouton]
     readonly property var obstacle: ({
-            missing: ["無", "libvirt n’est pas installé", "Il faut le groupe « virtualization » de Fedora : libvirt, QEMU, virt-install et virt-viewer.", "Installer"],
-            stopped: ["眠", "libvirt est arrêté", "Il démarrera ensuite tout seul, à la demande.\n\n" + Virt.serverError, "Démarrer"],
-            denied: ["禁", "Ton compte n’a pas accès à libvirt", "Il faut rejoindre le groupe « libvirt ». Ce groupe donne de larges pouvoirs sur l’ordinateur. Si rien ne change ensuite, ferme ta session et rouvre-la.", "Donner l’accès"]
+            missing: ["empty", "libvirt n’est pas installé", "Il faut le groupe « virtualization » de Fedora : libvirt, QEMU, virt-install et virt-viewer.", "Installer"],
+            stopped: ["sleep", "libvirt est arrêté", "Il démarrera ensuite tout seul, à la demande.\n\n" + Virt.serverError, "Démarrer"],
+            denied: ["forbid", "Ton compte n’a pas accès à libvirt", "Il faut rejoindre le groupe « libvirt ». Ce groupe donne de larges pouvoirs sur l’ordinateur. Si rien ne change ensuite, ferme ta session et rouvre-la.", "Donner l’accès"]
         })[Virt.problem] || null
 
     // Garde le clavier d'une page à l'autre
@@ -49,14 +49,13 @@ Item {
             }
         }
 
-        DecodeText {
+        Sign {
             id: seal
             x: 16
             y: 9
-            text: "仮"
-            tone: Virt.usable && Virt.runningCount > 0 ? Theme.vermilion : Theme.mutedColor
+            text: "vm"
+            color: Virt.usable && Virt.runningCount > 0 ? Theme.vermilion : Theme.mutedColor
             font.pixelSize: 40
-            font.weight: Irezumi.brushWeight
         }
         Column {
             anchors.left: seal.right
@@ -67,9 +66,9 @@ Item {
             Text {
                 text: "Machines virtuelles"
                 color: Theme.textColor
-                font.family: Irezumi.titleFont
+                font.family: Viseur.titleFont
                 font.pixelSize: 17
-                font.weight: Font.Bold
+                font.weight: Font.Medium
             }
             Text {
                 text: !Virt.usable ? "libvirt" : Virt.runningCount + (Virt.runningCount > 1 ? " allumées sur " : " allumée sur ") + Virt.machines.length
@@ -140,13 +139,11 @@ Item {
             visible: root.obstacle !== null
             spacing: 10
 
-            Text {
+            Sign {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: root.obstacle ? root.obstacle[0] : ""
                 color: Theme.line
-                font.family: Irezumi.brushFont
                 font.pixelSize: 84
-                font.weight: Irezumi.brushWeight
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -214,15 +211,13 @@ Item {
             : Virt.view === "volume" ? ({ create: "Nouveau disque", copy: "Copier ou convertir ", import: "Importer un disque", export: "Exporter " })[Virt.target.mode] + (Virt.target.disk && Virt.target.mode !== "create" ? Virt.target.disk.name : "") : ""
         onWantedChanged: if (wanted !== "") title = wanted
 
-        Text {
+        Sign {
             id: largeSeal
             x: 16
             y: 12
-            text: Virt.view === "edit" ? "調" : Virt.view === "new" ? "新" : Virt.view === "storage" || Virt.view === "volume" ? "庫" : "網"
+            text: Virt.view === "edit" ? "sliders" : Virt.view === "new" ? "plus" : Virt.view === "storage" || Virt.view === "volume" ? "store" : "net"
             color: Theme.vermilion
-            font.family: Irezumi.brushFont
             font.pixelSize: 36
-            font.weight: Irezumi.brushWeight
         }
         Text {
             anchors.left: largeSeal.right
@@ -233,9 +228,9 @@ Item {
             elide: Text.ElideRight
             text: large.title
             color: Theme.textColor
-            font.family: Irezumi.titleFont
+            font.family: Viseur.titleFont
             font.pixelSize: 17
-            font.weight: Font.Bold
+            font.weight: Font.Medium
         }
         Item {
             anchors.left: parent.left

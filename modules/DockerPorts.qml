@@ -14,7 +14,7 @@ DockerList {
         required property var modelData
         readonly property bool live: modelData.container.running
         width: ListView.view.width
-        kanji: "門"
+        sign: "door"
         on: live
         title: Docker.address(modelData)
         detail: modelData.container.name + "  ·  " + (!live ? "arrêté" : modelData.local ? "cet ordinateur" : modelData.everywhere ? "ouvert au réseau" : modelData.ip)
@@ -64,7 +64,7 @@ DockerList {
                 id: net
                 required property var modelData
                 width: networks.width
-                kanji: "網"
+                sign: "net"
                 on: modelData.users.length > 0
                 title: modelData.name
                 detail: modelData.users.length > 0 ? modelData.users.join(", ") : "Inutilisé"

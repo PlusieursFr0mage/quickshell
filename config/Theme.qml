@@ -18,8 +18,8 @@ Singleton {
     readonly property color accentText: IroPalette.accentText    // texte sur fond vermillon
 
     // ── Polices ─────────────────────────────────────────────
-    readonly property string fontFamily: "Saira"
-    readonly property string monoFont: "JetBrains Mono"
+    readonly property string fontFamily: "IBM Plex Sans"
+    readonly property string monoFont: "IBM Plex Mono"
     readonly property string kanjiFont: "Noto Sans CJK JP"
     readonly property int fontSize: 13
     readonly property int smallFontSize: 11

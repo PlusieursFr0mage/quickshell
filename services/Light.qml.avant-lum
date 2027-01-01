@@ -1,0 +1,36 @@
+pragma Singleton
+import Quickshell
+import Quickshell.Io
+import QtQuick
+
+// Luminosité de l'écran, avec brightnessctl ; available : false s'il manque
+Singleton {
+    id: root
+    property bool available: false
+    property real level: 0          // 0 à 1
+
+    function refresh() {
+        if (!read.running)
+            read.running = true
+    }
+    // Jamais tout à fait noir
+    function set(value) {
+        level = Math.max(0.01, Math.min(1, value))
+        Quickshell.execDetached(["brightnessctl", "-q", "-c", "backlight", "set", Math.round(level * 100) + "%"])
+    }
+
+    Process {
+        id: read
+        running: true
+        command: ["sh", "-c", "command -v brightnessctl >/dev/null && brightnessctl -m -c backlight 2>/dev/null"]
+        stdout: StdioCollector {
+            // appareil,classe,valeur,pourcentage%,maximum
+            onStreamFinished: {
+                const part = text.trim().split("\n")[0].split(",")
+                root.available = part.length >= 5
+                if (root.available)
+                    root.level = Number(part[2]) / Number(part[4])
+            }
+        }
+    }
+}

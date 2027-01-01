@@ -1,0 +1,109 @@
+import Quickshell
+import Quickshell.Wayland
+import QtQuick
+import qs.components
+import qs.config
+import qs.services
+
+// Fond : gris uni, ou l'image de Kabegami. Bureau vide : son numéro, l'heure et la date en points
+PanelWindow {
+    id: root
+    readonly property var workspace: Umbriel.forOutput(screen.name).find(w => w.is_active) || null
+    readonly property bool empty: Umbriel.windowsOf(workspace).length === 0
+    readonly property bool covered: Hub.mode !== "" && Hub.screenName === screen.name
+
+    color: Look.wallpaper ? "transparent" : Theme.hover
+    exclusionMode: ExclusionMode.Ignore
+    WlrLayershell.layer: WlrLayer.Bottom
+    WlrLayershell.namespace: "viseur-fond"
+    anchors {
+        top: true
+        bottom: true
+        left: true
+        right: true
+    }
+
+    Column {
+        anchors.centerIn: parent
+        spacing: 28
+        opacity: root.empty && !root.covered ? 1 : 0
+        visible: opacity > 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 200
+            }
+        }
+
+        DotText {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: root.workspace ? String(root.workspace.idx).padStart(2, "0") : ""
+            dot: 26
+            gap: 6
+            ghost: 0.05
+        }
+        DotText {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: Qt.formatTime(Time.now, "HH:mm")
+            color: Theme.vermilion
+            dot: 6
+            gap: 2
+            ghost: 0.06
+        }
+        DotText {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: Time.now.toLocaleDateString(Qt.locale("fr_FR"), "ddd dd MMM").replace(/\./g, "")
+            color: Theme.mutedColor
+            dot: 3
+            gap: 1.5
+        }
+    }
+
+    // Raccourcis à la souris
+    Row {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 18
+        spacing: 4
+        visible: root.empty && !root.covered
+
+        Repeater {
+            model: [["panel", "Panneau", () => Hub.toggle("hub", root.screen.name)],
+                ["screens", "Aperçu", () => Hub.toggle("overview", root.screen.name)],
+                ["search", "Lanceur", () => Launcher.focusSearch(root.screen.name)],
+                ["sun", Look.light ? "Sombre" : "Clair", () => Look.toggleLight()]]
+
+            Item {
+                id: hint
+                required property var modelData
+                width: words.width + 20
+                height: 32
+
+                Row {
+                    id: words
+                    anchors.centerIn: parent
+                    spacing: 8
+
+                    Sign {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: hint.modelData[0]
+                        color: Theme.vermilion
+                        font.pixelSize: 14
+                    }
+                    Label {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: hint.modelData[1]
+                        color: over.containsMouse ? Theme.textColor : Theme.mutedColor
+                    }
+                }
+                MouseArea {
+                    id: over
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: hint.modelData[2]()
+                }
+            }
+        }
+    }
+}

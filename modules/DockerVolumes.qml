@@ -14,7 +14,7 @@ DockerList {
         id: row
         required property var modelData
         width: ListView.view.width
-        kanji: "庫"
+        sign: "store"
         on: modelData.users.length > 0
         title: modelData.anonymous ? "Sans nom · " + modelData.name.slice(0, 12) : modelData.name
         detail: modelData.users.length > 0 ? "Utilisé par " + modelData.users.join(", ") : "Inutilisé" + (modelData.project !== "" ? "  ·  projet " + modelData.project : "")

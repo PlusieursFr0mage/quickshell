@@ -1,10 +1,10 @@
 import QtQuick
 import qs.config
 
-// Ligne de réglage : kanji, titre, explication, interrupteur
+// Ligne de réglage : dessin, titre, explication, interrupteur
 Item {
     id: root
-    property string kanji: ""
+    property string sign: ""
     property string title: ""
     property string detail: ""
     property bool on: false
@@ -15,15 +15,13 @@ Item {
 
     height: 62
 
-    Text {
+    Sign {
         id: glyph
         anchors.verticalCenter: parent.verticalCenter
-        width: root.kanji === "" ? 0 : 40
-        text: root.kanji
+        width: root.sign === "" ? 0 : 40
+        text: root.sign
         color: root.on ? Theme.vermilion : Theme.mutedColor
-        font.family: Theme.kanjiFont
         font.pixelSize: 20
-        font.weight: Font.Light
     }
 
     Column {

@@ -1,13 +1,15 @@
 import QtQuick
 import qs.config
 
-// Processeur sur la dernière minute, en barres ; segmentées avec la touche sci-fi
+// Processeur sur la dernière minute, en carrés ; le dernier de chaque colonne en orange
 Canvas {
     id: root
     property var values: []
     readonly property real ceiling: Math.max(10, ...values)
-    readonly property color bar: Irezumi.indigo
-    readonly property color rest: Theme.line
+    readonly property int rows: 6
+    readonly property color bar: Theme.ivory
+    readonly property color head: Theme.vermilion
+    readonly property color rest: Viseur.rest
 
     height: 40
     onValuesChanged: requestPaint()
@@ -20,13 +22,11 @@ Canvas {
         const step = (width + 1) / 60
         for (let i = 0; i < 60; i++) {
             const value = values[i - 60 + values.length] || 0
-            const tall = Math.max(1, height * value / ceiling)
-            ctx.fillStyle = value > 0 ? bar : rest
-            if (!Irezumi.cut || tall < 3)
-                ctx.fillRect(i * step, height - tall, step - 1, tall)
-            else
-                for (let y = 0; y < tall - 1; y += 4)
-                    ctx.fillRect(i * step, height - y - Math.min(3, tall - y), step - 1, Math.min(3, tall - y))
+            const blocks = Math.round(rows * value / ceiling)
+            for (let y = 0; y < rows; y++) {
+                ctx.fillStyle = y === blocks - 1 ? head : y < blocks ? bar : rest
+                ctx.fillRect(i * step, height - (y + 1) * height / rows, step - 1, height / rows - 1)
+            }
         }
     }
 }

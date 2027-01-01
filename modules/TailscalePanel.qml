@@ -7,11 +7,11 @@ import qs.services
 Item {
     id: root
     property int page: 0
-    // Ce qui empêche d'aller plus loin : [kanji, titre, explication, bouton]
+    // Ce qui empêche d'aller plus loin : [dessin, titre, explication, bouton]
     readonly property var obstacle: ({
-            missing: ["無", "Tailscale n’est pas installé", "Dans un terminal : sudo dnf install tailscale", ""],
-            stopped: ["眠", "Le service est arrêté", "Il démarrera ensuite avec l’ordinateur.", "Démarrer"],
-            login: ["鍵", "Aucun compte connecté", Tailscale.loggingIn ? "Termine la connexion dans ton navigateur." : "La page de connexion s’ouvrira dans ton navigateur.", Tailscale.loggingIn ? "Annuler" : "Se connecter"]
+            missing: ["empty", "Tailscale n’est pas installé", "Dans un terminal : sudo dnf install tailscale", ""],
+            stopped: ["sleep", "Le service est arrêté", "Il démarrera ensuite avec l’ordinateur.", "Démarrer"],
+            login: ["key", "Aucun compte connecté", Tailscale.loggingIn ? "Termine la connexion dans ton navigateur." : "La page de connexion s’ouvrira dans ton navigateur.", Tailscale.loggingIn ? "Annuler" : "Se connecter"]
         })[Tailscale.problem !== "" ? Tailscale.problem : Tailscale.needsLogin ? "login" : ""] || null
 
     function solve() {
@@ -27,14 +27,13 @@ Item {
     Keys.onEscapePressed: DockPanel.name = ""
 
     // ── En-tête ──
-    DecodeText {
+    Sign {
         id: seal
         x: 16
         y: 9
-        text: "網"
-        tone: Tailscale.on ? Theme.vermilion : Theme.mutedColor
+        text: "net"
+        color: Tailscale.on ? Theme.vermilion : Theme.mutedColor
         font.pixelSize: 40
-        font.weight: Irezumi.brushWeight
     }
     Column {
         anchors.left: seal.right
@@ -49,9 +48,9 @@ Item {
             elide: Text.ElideRight
             text: Tailscale.self && Tailscale.usable ? Tailscale.shortName(Tailscale.self) : "Tailscale"
             color: Theme.textColor
-            font.family: Irezumi.titleFont
+            font.family: Viseur.titleFont
             font.pixelSize: 17
-            font.weight: Font.Bold
+            font.weight: Font.Medium
         }
         Text {
             width: parent.width
@@ -82,7 +81,7 @@ Item {
     }
 
     // ── Droits : à régler une fois ──
-    CutRect {
+    Box {
         id: rights
         readonly property bool needed: Tailscale.problem === "" && !Tailscale.allowed
         x: 16
@@ -91,7 +90,6 @@ Item {
         width: parent.width - 34
         height: needed ? 48 : 0
         visible: needed
-        radius: 10
         color: Theme.lacquer
         border.width: 1
         border.color: Theme.vermilion
@@ -178,13 +176,11 @@ Item {
         visible: root.obstacle !== null
         spacing: 10
 
-        Text {
+        Sign {
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.obstacle ? root.obstacle[0] : ""
             color: Theme.line
-            font.family: Irezumi.brushFont
             font.pixelSize: 84
-            font.weight: Irezumi.brushWeight
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter

@@ -18,7 +18,7 @@ DockerList {
         // Éteint et dans un format qui sait se vérifier
         readonly property bool checkable: modelData.format === "qcow2" && !Virt.machines.some(m => m.running && modelData.users.includes(m.name))
         width: ListView.view.width
-        kanji: modelData.iso ? "盤" : "庫"
+        sign: modelData.iso ? "disk" : "store"
         on: !free
         busy: Virt.busy[modelData.key] !== undefined
         title: modelData.name
@@ -107,7 +107,7 @@ DockerList {
                 id: store
                 required property var modelData
                 width: stores.width
-                kanji: "倉"
+                sign: "store"
                 on: modelData.active
                 title: modelData.name
                 detail: modelData.active ? modelData.free + " libres" : "Arrêtée : ses disques sont indisponibles"

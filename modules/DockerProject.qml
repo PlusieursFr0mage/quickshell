@@ -9,7 +9,7 @@ DockerItem {
     required property var project
     readonly property bool gone: project.members.length === 0
 
-    kanji: "組"
+    sign: "group"
     on: project.running > 0
     busy: Docker.busy[project.key] !== undefined
     title: project.name

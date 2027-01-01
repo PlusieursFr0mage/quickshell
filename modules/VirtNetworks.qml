@@ -16,7 +16,7 @@ DockerList {
         id: row
         required property var modelData
         width: ListView.view.width
-        kanji: "網"
+        sign: "net"
         on: modelData.active
         alert: modelData.pending
         busy: Virt.busy[modelData.key] !== undefined

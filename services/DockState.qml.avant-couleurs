@@ -1,0 +1,25 @@
+pragma Singleton
+import Quickshell
+import Quickshell.Io
+import QtQuick
+
+// Dock présent (replié contre le bord) ou masqué
+// Raccourci : qs ipc call dock toggle | display | hide
+Singleton {
+    id: root
+    property bool shown: true
+
+    IpcHandler {
+        target: "dock"
+
+        function toggle(): void {
+            root.shown = !root.shown
+        }
+        function display(): void {
+            root.shown = true
+        }
+        function hide(): void {
+            root.shown = false
+        }
+    }
+}

@@ -12,7 +12,7 @@ Singleton {
 
     // ── Panneau ──
 
-    readonly property bool watched: DockPanel.name === "virt" && DockState.shown
+    readonly property bool watched: DockPanel.name === "virt"
     property int page: 0            // machines, disques, réseaux
     property string view: ""        // "" | new | edit | nics | storage | net | volume : grande page, le panneau s'élargit
     property var target: null       // machine ou réseau modifié
@@ -744,8 +744,8 @@ Singleton {
         return busy[m.key] ? busy[m.key] : m.sleeping ? "En veille" : m.paused ? "En pause" : m.state === 4 ? "S’éteint" : m.running ? "Allumée" + (m.ip !== "" ? "  ·  " + m.ip : "")
             : m.crashed ? "Plantée" : m.saved ? "État enregistré" : "Éteinte"
     }
-    function kanji(m) {
-        return m.crashed ? "危" : m.paused ? "休" : m.running ? "動" : "眠"
+    function sign(m) {
+        return m.crashed ? "warn" : m.paused ? "pause" : m.running ? "play" : "sleep"
     }
 
     // ── Divers ──

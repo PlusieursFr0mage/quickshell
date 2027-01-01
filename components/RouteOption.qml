@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // Choix d'une sortie ou d'une entrée pour une application
-CutRect {
+Box {
     id: root
     property string text: ""
     property string detail: ""
@@ -10,7 +10,6 @@ CutRect {
     signal clicked()
 
     height: detail === "" ? 34 : 44
-    radius: 8
     color: selected ? Theme.hover : mouse.containsMouse ? Theme.lacquer : "transparent"
 
     Rectangle {
@@ -19,7 +18,6 @@ CutRect {
         anchors.verticalCenter: parent.verticalCenter
         width: 14
         height: 14
-        radius: 7
         color: "transparent"
         border.width: root.selected ? 4 : 1
         border.color: root.selected ? Theme.vermilion : Theme.mutedColor

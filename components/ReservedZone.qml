@@ -3,19 +3,17 @@ import Quickshell.Wayland
 import qs.config
 import qs.services
 
-// Fenêtre invisible qui réserve l'espace d'un bord ("top", "bottom", "left", "right")
+// Fenêtre invisible qui réserve l'espace d'un bord ("top", "left")
 PanelWindow {
     id: root
     required property string side
 
     readonly property bool horizontal: side === "top" || side === "bottom"
-    readonly property int size: side === "left" ? DockState.reserved
-        : side === "top" ? BarState.reserved
-        : Theme.edges[side]
+    readonly property int size: (side !== "top" || BarState.shown) ? Viseur.margins[side] + (side === "top" ? Math.max(0, Look.marksTop - 8) : 0) : 8
 
     color: "transparent"
     mask: Region {}
-    WlrLayershell.namespace: "shellframe-zone"
+    WlrLayershell.namespace: "viseur-zone"
 
     anchors {
         top: root.side !== "bottom"

@@ -17,7 +17,15 @@ Singleton {
     property var scanBuffer: []
 
     readonly property string trimmed: query.trim()
-    readonly property var results: search(query)
+    readonly property var apps: DesktopEntries.applications.values.filter(e => !e.noDisplay)
+    // Une AppImage qui a déjà une entrée de menu du même nom n'est pas listée deux fois
+    readonly property var images: {
+        const known = new Set(apps.map(e => e.name.toLowerCase()))
+        return appImages.filter(a => !known.has(a.name.toLowerCase()))
+    }
+    readonly property int total: apps.length + images.length
+    readonly property var matches: search(query)
+    readonly property var results: matches.slice(0, Theme.launcherMaxResults)
 
     // Aucune application trouvée : on propose la recherche web
     readonly property bool webFallback: trimmed !== "" && results.length === 0
@@ -101,26 +109,48 @@ Singleton {
         if (q === "")
             return []
 
-        const apps = DesktopEntries.applications.values.filter(e => !e.noDisplay)
-
-        // Une AppImage qui a déjà une entrée de menu du même nom n'est pas listée deux fois
-        const known = new Set(apps.map(e => e.name.toLowerCase()))
-        const images = appImages.filter(a => !known.has(a.name.toLowerCase()))
-
         return apps.concat(images)
             .map(e => ({ entry: e, score: score(e, q) }))
             .filter(r => r.score > 0)
             .sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name))
-            .slice(0, Theme.launcherMaxResults)
             .map(r => r.entry)
     }
 
-    // Place le clavier dans le champ de recherche de la barre
+    // ── Détails d'une application ──
+
+    // Commande sans les codes %u, %F… ni le dossier du programme
+    function commandOf(entry) {
+        const parts = Array.from(entry.command || []).filter(p => !/^%[a-zA-Z]$/.test(p))
+        if (parts.length === 0)
+            return ""
+        return [parts[0].split("/").pop()].concat(parts.slice(1)).join(" ")
+    }
+    function kindOf(entry) {
+        if (entry.isAppImage)
+            return "APPIMAGE"
+        const names = [["Game", "JEU"], ["TerminalEmulator", "TERMINAL"], ["WebBrowser", "WEB"], ["FileManager", "FICHIERS"],
+            ["Development", "CODE"], ["Graphics", "IMAGE"], ["AudioVideo", "MÉDIA"], ["Audio", "SON"], ["Video", "VIDÉO"],
+            ["Office", "BUREAU"], ["Education", "ÉTUDES"], ["Science", "SCIENCE"], ["Settings", "RÉGLAGES"],
+            ["Network", "RÉSEAU"], ["System", "SYSTÈME"], ["Utility", "OUTIL"]]
+        const own = Array.from(entry.categories || [])
+        const found = names.find(n => own.includes(n[0]))
+        return found ? found[1] : ""
+    }
+    // Nombre de fenêtres ouvertes
+    function windowsOf(entry, program) {
+        const id = entry && entry.id ? entry.id.toLowerCase() : ""
+        const names = [id, id.split(".").pop(), entry && entry.startupClass ? entry.startupClass.toLowerCase() : "", program.toLowerCase()].filter(n => n !== "")
+        return Object.values(Umbriel.windows).filter(w => names.includes(w.app_id.toLowerCase())).length
+    }
+
+    // Place le clavier dans le champ de recherche du panneau central
     function focusSearch(output) {
         scanAppImages()
         query = ""
         selected = 0
         activeOutput = output && output !== "" ? output : defaultOutput()
+        DockPanel.close()
+        Hub.page = ""
         active = true
     }
 

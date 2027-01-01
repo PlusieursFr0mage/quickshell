@@ -70,10 +70,9 @@ Item {
         width: parent.width
 
         // Programme absent
-        CutRect {
+        Box {
             width: parent.width
             height: 48
-            radius: 10
             visible: !Virt.sharing
             color: Theme.lacquer
 
@@ -181,12 +180,11 @@ Item {
             Repeater {
                 model: root.form.tag === "" ? [] : [["Une fois", "mount -t virtiofs " + root.form.tag + " /mnt"], ["Pour toujours", Storage.mountCommand({ tag: root.form.tag, driver: "virtiofs" })]]
 
-                CutRect {
+                Box {
                     id: line
                     required property var modelData
                     width: parent.width
                     height: 36
-                    radius: 9
                     color: Theme.lacquer
 
                     Text {

@@ -2,14 +2,12 @@ import QtQuick
 import qs.config
 
 // Texte sur plusieurs lignes, à filet et à chasse fixe
-CutRect {
+Box {
     id: root
     property alias text: edit.text
     property alias edit: edit
     property string placeholder: ""
     property bool readOnly: false
-
-    radius: 9
     color: "transparent"
     border.width: 1
     border.color: edit.activeFocus && !readOnly ? Theme.vermilion : Theme.line

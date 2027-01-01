@@ -9,7 +9,7 @@ DockerItem {
     required property var machine
     readonly property var stat: machine.running ? Virt.stats[machine.name] : undefined
 
-    kanji: Virt.kanji(machine)
+    sign: Virt.sign(machine)
     on: machine.running && !machine.paused
     alert: machine.crashed
     busy: Virt.busy[machine.key] !== undefined
@@ -131,7 +131,7 @@ DockerItem {
                     anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     elide: Text.ElideRight
-                    text: "写  " + new Date(shot.modelData.time).toLocaleString(Qt.locale("fr_FR"), "d MMM, HH:mm") + (shot.modelData.full ? "" : "  ·  disques seuls")
+                    text: new Date(shot.modelData.time).toLocaleString(Qt.locale("fr_FR"), "d MMM, HH:mm") + (shot.modelData.full ? "" : "  ·  disques seuls")
                     color: shot.modelData.current ? Theme.gold : Theme.textColor
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.smallFontSize

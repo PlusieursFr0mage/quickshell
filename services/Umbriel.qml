@@ -16,11 +16,19 @@ Singleton {
     property var windows: ({})
     property var focusedWindow: null
 
+    // La disposition d'un espace affiché vient de changer, par un raccourci ou autrement
+    signal layoutChanged(var workspace)
+
     // Espaces d'un écran, dans l'ordre
     function forOutput(name) {
         return workspaces
             .filter(w => w.output === name)
             .sort((a, b) => a.idx - b.idx)
+    }
+
+    // Fenêtres d'un espace (null : aucune)
+    function windowsOf(ws) {
+        return ws ? Object.values(windows).filter(w => w.workspace === ws.id) : []
     }
 
     // Change d'espace par sa position sur un écran (syntaxe d'Umbriel 1.0 : --index)
@@ -81,6 +89,7 @@ Singleton {
         const raw = listOf(data, "workspaces")
         // Umbriel peut numéroter à partir de 0 : on affiche toujours à partir de 1
         const base = raw.some(w => pick(w, ["index", "idx"], 1) === 0) ? 1 : 0
+        const before = workspaces
         workspaces = raw.map(w => {
             const index = Number(pick(w, ["index", "idx"], 0))
             return {
@@ -94,6 +103,11 @@ Singleton {
                 is_focused: Boolean(pick(w, ["focused", "is_focused"], false))
             }
         })
+        for (const w of workspaces) {
+            const old = before.find(b => b.id === w.id)
+            if (w.is_active && old && old.layout !== "" && w.layout !== "" && old.layout !== w.layout)
+                layoutChanged(w)
+        }
     }
 
     function setWindows(data) {

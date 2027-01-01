@@ -16,7 +16,7 @@ DockerList {
         id: row
         required property var modelData
         width: ListView.view.width
-        kanji: "層"
+        sign: "layers"
         on: modelData.users.length > 0
         busy: Docker.busy[modelData.key] !== undefined
         title: modelData.name

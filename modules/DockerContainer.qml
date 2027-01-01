@@ -18,7 +18,7 @@ DockerItem {
             Docker.show("edit", container)
     }
 
-    kanji: Docker.kanji(container)
+    sign: Docker.sign(container)
     on: container.running && !container.paused
     alert: Docker.crashed(container) || container.health === "unhealthy"
     busy: Docker.busy[container.key] !== undefined
